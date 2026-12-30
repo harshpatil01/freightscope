@@ -1,0 +1,29 @@
+FreightScope | Synthetic dispatch report
+Lowest cost · €3,500 budget · 4 truck slots · 1 air slot
+Escalate at 8 h or EUR 500
+36 simulated loads · 21 still late after allocation.
+Disruption cost €11,320 = €3,420 extra freight + €7,900 late fees.
+Shift lead: 12 · Dispatch: 9 · On time: 15.
+Review first: DE-031 · 34 h late · €510 fee.
+
+DE-031 | Shift lead | Wait | 34 h late | €510 | Open
+DE-008 | Shift lead | Wait | 32 h late | €480 | Open
+DE-034 | Shift lead | Wait | 22 h late | €660 | Open
+DE-028 | Shift lead | Road detour | 20 h late | €1,000 | Open
+DE-004 | Shift lead | Wait | 20 h late | €600 | Open
+DE-007 | Shift lead | Wait | 16 h late | €480 | Open
+DE-032 | Shift lead | Wait | 16 h late | €400 | Open
+DE-005 | Shift lead | Wait | 14 h late | €420 | Open
+DE-024 | Shift lead | Road detour | 12 h late | €600 | Open
+DE-003 | Shift lead | Wait | 12 h late | €300 | Open
+DE-012 | Shift lead | Wait | 10 h late | €150 | Open
+DE-030 | Shift lead | Express truck | 8 h late | €800 | Open
+DE-027 | Dispatch | Express truck | 6 h late | €450 | Open
+DE-023 | Dispatch | Wait | 4 h late | €200 | Open
+DE-036 | Dispatch | Express truck | 2 h late | €200 | Open
+DE-002 | Dispatch | Express truck | 2 h late | €150 | Open
+DE-021 | Dispatch | Wait | 2 h late | €150 | Open
+DE-020 | Dispatch | Wait | 2 h late | €100 | Open
+DE-035 | Dispatch | Wait | 2 h late | €100 | Open
+DE-001 | Dispatch | Wait | 1 h late | €100 | Open
+DE-033 | Dispatch | Wait | 1 h late | €50 | Open

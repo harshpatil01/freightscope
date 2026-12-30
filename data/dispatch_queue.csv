@@ -1,0 +1,37 @@
+id,carrier,delay_h,buffer_h,rate,wait_late,wait_cost,action,late,cost,savings
+DE-014,Carrier B,14,6,200,8,1600,Road detour,0,180,1420
+DE-030,Carrier C,28,2,100,26,2600,Express truck,8,1250,1350
+DE-036,Carrier A,28,8,100,20,2000,Express truck,2,650,1350
+DE-027,Carrier A,28,4,75,24,1800,Express truck,6,900,900
+DE-002,Carrier A,28,8,75,20,1500,Express truck,2,600,900
+DE-017,Carrier B,12,4,100,8,800,Road detour,0,180,620
+DE-028,Carrier C,36,8,50,28,1400,Express truck,10,950,450
+DE-024,Carrier A,24,4,50,20,1000,Express truck,2,550,450
+DE-010,Carrier B,10,2,75,8,600,Road detour,0,180,420
+DE-006,Carrier C,10,6,100,4,400,Road detour,0,180,220
+DE-019,Carrier C,6,2,100,4,400,Road detour,0,180,220
+DE-022,Carrier B,10,8,200,2,400,Road detour,0,180,220
+DE-029,Carrier A,8,2,50,6,300,Road detour,0,180,120
+DE-034,Carrier A,24,2,30,22,660,Express truck,4,570,90
+DE-004,Carrier B,28,8,30,20,600,Express truck,2,510,90
+DE-007,Carrier B,24,8,30,16,480,Road detour,8,420,60
+DE-005,Carrier C,20,6,30,14,420,Road detour,6,360,60
+DE-032,Carrier B,20,4,25,16,400,Road detour,8,380,20
+DE-003,Carrier A,14,2,25,12,300,Road detour,4,280,20
+DE-023,Carrier C,8,4,50,4,200,Road detour,0,180,20
+DE-031,Carrier C,36,2,15,34,510,Wait,34,510,0
+DE-008,Carrier B,36,4,15,32,480,Wait,32,480,0
+DE-012,Carrier A,14,4,15,10,150,Wait,10,150,0
+DE-020,Carrier B,10,8,50,2,100,Wait,2,100,0
+DE-021,Carrier C,8,6,75,2,150,Wait,2,150,0
+DE-035,Carrier C,6,4,50,2,100,Wait,2,100,0
+DE-001,Carrier C,5,4,100,1,100,Wait,1,100,0
+DE-033,Carrier A,5,4,50,1,50,Wait,1,50,0
+DE-009,Carrier A,1,6,50,0,0,Wait,0,0,0
+DE-011,Carrier B,1,6,75,0,0,Wait,0,0,0
+DE-013,Carrier A,5,8,25,0,0,Wait,0,0,0
+DE-015,Carrier A,3,4,50,0,0,Wait,0,0,0
+DE-016,Carrier C,3,8,100,0,0,Wait,0,0,0
+DE-018,Carrier A,1,8,15,0,0,Wait,0,0,0
+DE-025,Carrier C,1,4,75,0,0,Wait,0,0,0
+DE-026,Carrier C,0,4,75,0,0,Wait,0,0,0

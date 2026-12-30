@@ -1,0 +1,169 @@
+{
+  "name": "FreightScope | Daily road exceptions",
+  "active": false,
+  "settings": {
+    "timezone": "Europe/Berlin",
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "17d66592-3ad6-4dd1-9b05-000000000001",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "17d66592-3ad6-4dd1-9b05-000000000002",
+      "name": "Daily 08 Berlin",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        210
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "17d66592-3ad6-4dd1-9b05-000000000003",
+      "name": "Synthetic allocation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        250,
+        95
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{\"hours\":8,\"fee\":500,\"loads\":[{\"id\":\"DE-014\",\"carrier\":\"Carrier B\",\"action\":\"Road detour\",\"late\":0,\"penalty\":0,\"freight\":180},{\"id\":\"DE-030\",\"carrier\":\"Carrier C\",\"action\":\"Express truck\",\"late\":8,\"penalty\":800,\"freight\":450},{\"id\":\"DE-036\",\"carrier\":\"Carrier A\",\"action\":\"Express truck\",\"late\":2,\"penalty\":200,\"freight\":450},{\"id\":\"DE-027\",\"carrier\":\"Carrier A\",\"action\":\"Express truck\",\"late\":6,\"penalty\":450,\"freight\":450},{\"id\":\"DE-002\",\"carrier\":\"Carrier A\",\"action\":\"Express truck\",\"late\":2,\"penalty\":150,\"freight\":450},{\"id\":\"DE-017\",\"carrier\":\"Carrier B\",\"action\":\"Road detour\",\"late\":0,\"penalty\":0,\"freight\":180},{\"id\":\"DE-028\",\"carrier\":\"Carrier C\",\"action\":\"Road detour\",\"late\":20,\"penalty\":1000,\"freight\":180},{\"id\":\"DE-024\",\"carrier\":\"Carrier A\",\"action\":\"Road detour\",\"late\":12,\"penalty\":600,\"freight\":180},{\"id\":\"DE-010\",\"carrier\":\"Carrier B\",\"action\":\"Road detour\",\"late\":0,\"penalty\":0,\"freight\":180},{\"id\":\"DE-006\",\"carrier\":\"Carrier C\",\"action\":\"Road detour\",\"late\":0,\"penalty\":0,\"freight\":180},{\"id\":\"DE-019\",\"carrier\":\"Carrier C\",\"action\":\"Road detour\",\"late\":0,\"penalty\":0,\"freight\":180},{\"id\":\"DE-022\",\"carrier\":\"Carrier B\",\"action\":\"Road detour\",\"late\":0,\"penalty\":0,\"freight\":180},{\"id\":\"DE-029\",\"carrier\":\"Carrier A\",\"action\":\"Road detour\",\"late\":0,\"penalty\":0,\"freight\":180},{\"id\":\"DE-034\",\"carrier\":\"Carrier A\",\"action\":\"Wait\",\"late\":22,\"penalty\":660,\"freight\":0},{\"id\":\"DE-004\",\"carrier\":\"Carrier B\",\"action\":\"Wait\",\"late\":20,\"penalty\":600,\"freight\":0},{\"id\":\"DE-007\",\"carrier\":\"Carrier B\",\"action\":\"Wait\",\"late\":16,\"penalty\":480,\"freight\":0},{\"id\":\"DE-005\",\"carrier\":\"Carrier C\",\"action\":\"Wait\",\"late\":14,\"penalty\":420,\"freight\":0},{\"id\":\"DE-032\",\"carrier\":\"Carrier B\",\"action\":\"Wait\",\"late\":16,\"penalty\":400,\"freight\":0},{\"id\":\"DE-003\",\"carrier\":\"Carrier A\",\"action\":\"Wait\",\"late\":12,\"penalty\":300,\"freight\":0},{\"id\":\"DE-023\",\"carrier\":\"Carrier C\",\"action\":\"Wait\",\"late\":4,\"penalty\":200,\"freight\":0},{\"id\":\"DE-031\",\"carrier\":\"Carrier C\",\"action\":\"Wait\",\"late\":34,\"penalty\":510,\"freight\":0},{\"id\":\"DE-008\",\"carrier\":\"Carrier B\",\"action\":\"Wait\",\"late\":32,\"penalty\":480,\"freight\":0},{\"id\":\"DE-012\",\"carrier\":\"Carrier A\",\"action\":\"Wait\",\"late\":10,\"penalty\":150,\"freight\":0},{\"id\":\"DE-020\",\"carrier\":\"Carrier B\",\"action\":\"Wait\",\"late\":2,\"penalty\":100,\"freight\":0},{\"id\":\"DE-021\",\"carrier\":\"Carrier C\",\"action\":\"Wait\",\"late\":2,\"penalty\":150,\"freight\":0},{\"id\":\"DE-035\",\"carrier\":\"Carrier C\",\"action\":\"Wait\",\"late\":2,\"penalty\":100,\"freight\":0},{\"id\":\"DE-001\",\"carrier\":\"Carrier C\",\"action\":\"Wait\",\"late\":1,\"penalty\":100,\"freight\":0},{\"id\":\"DE-033\",\"carrier\":\"Carrier A\",\"action\":\"Wait\",\"late\":1,\"penalty\":50,\"freight\":0},{\"id\":\"DE-009\",\"carrier\":\"Carrier A\",\"action\":\"Wait\",\"late\":0,\"penalty\":0,\"freight\":0},{\"id\":\"DE-011\",\"carrier\":\"Carrier B\",\"action\":\"Wait\",\"late\":0,\"penalty\":0,\"freight\":0},{\"id\":\"DE-013\",\"carrier\":\"Carrier A\",\"action\":\"Wait\",\"late\":0,\"penalty\":0,\"freight\":0},{\"id\":\"DE-015\",\"carrier\":\"Carrier A\",\"action\":\"Wait\",\"late\":0,\"penalty\":0,\"freight\":0},{\"id\":\"DE-016\",\"carrier\":\"Carrier C\",\"action\":\"Wait\",\"late\":0,\"penalty\":0,\"freight\":0},{\"id\":\"DE-018\",\"carrier\":\"Carrier A\",\"action\":\"Wait\",\"late\":0,\"penalty\":0,\"freight\":0},{\"id\":\"DE-025\",\"carrier\":\"Carrier C\",\"action\":\"Wait\",\"late\":0,\"penalty\":0,\"freight\":0},{\"id\":\"DE-026\",\"carrier\":\"Carrier C\",\"action\":\"Wait\",\"late\":0,\"penalty\":0,\"freight\":0}]}}];"
+      }
+    },
+    {
+      "id": "17d66592-3ad6-4dd1-9b05-000000000004",
+      "name": "Evaluate thresholds",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        95
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function dispatchReport(input){\n const {loads,hours,fee}=input;\n if(!Number.isInteger(hours)||hours<1||!Number.isInteger(fee)||fee<1||!Array.isArray(loads)||!loads.length)\n   throw Error('Invalid rules or empty shipment register');\n const seen=new Set(),alerts=[];\n let freight=0,penalties=0;\n for(const r of loads){\n   if(!/^DE-[0-9]{3}$/.test(r.id)||seen.has(r.id)||![r.late,r.penalty,r.freight].every(x=>Number.isInteger(x)&&x>=0))\n     throw Error('Duplicate or invalid shipment');\n   seen.add(r.id);freight+=r.freight;penalties+=r.penalty;\n   if(!r.late)continue;\n   const reasons=[];\n   if(r.late>=hours)reasons.push('Delay');\n   if(r.penalty>=fee)reasons.push('Fee');\n   alerts.push({...r,owner:reasons.length?'Shift lead':'Dispatch',reason:reasons.join(' + ')||'Below thresholds'});\n }\n alerts.sort((a,b)=>Number(b.owner==='Shift lead')-Number(a.owner==='Shift lead')||b.late-a.late||b.penalty-a.penalty||a.id.localeCompare(b.id));\n const lead=alerts.filter(a=>a.owner==='Shift lead').length;\n const desk=alerts.length-lead,onTime=loads.length-alerts.length;\n const eur=n=>'€'+n.toLocaleString('en-GB');\n const summary=[\n  loads.length+' simulated loads · '+alerts.length+' still late after allocation.',\n  'Disruption cost '+eur(freight+penalties)+' = '+eur(freight)+' extra freight + '+eur(penalties)+' late fees.',\n  'Shift lead: '+lead+' · Dispatch: '+desk+' · On time: '+onTime+'.',\n  alerts.length?'Review first: '+alerts[0].id+' · '+alerts[0].late+' h late · '+eur(alerts[0].penalty)+' fee.':'No late shipments to review.'\n ].join('\\n');\n return {summary,lead,desk,onTime,freight,penalties,alerts};\n}\nreturn [{json:dispatchReport($input.first().json)}];"
+      }
+    },
+    {
+      "id": "17d66592-3ad6-4dd1-9b05-000000000005",
+      "name": "Daily report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        770,
+        -90
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const {alerts,...report}=$input.first().json;return [{json:{...report,runUTC:new Date().toISOString(),simulation:true}}];"
+      }
+    },
+    {
+      "id": "17d66592-3ad6-4dd1-9b05-000000000006",
+      "name": "Shift lead alerts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        770,
+        95
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return $input.first().json.alerts.filter(a=>a.owner===\"Shift lead\").map(a=>({json:a}));"
+      }
+    },
+    {
+      "id": "17d66592-3ad6-4dd1-9b05-000000000007",
+      "name": "Dispatch reviews",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        770,
+        280
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return $input.first().json.alerts.filter(a=>a.owner===\"Dispatch\").map(a=>({json:a}));"
+      }
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Synthetic allocation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily 08 Berlin": {
+      "main": [
+        [
+          {
+            "node": "Synthetic allocation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic allocation": {
+      "main": [
+        [
+          {
+            "node": "Evaluate thresholds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate thresholds": {
+      "main": [
+        [
+          {
+            "node": "Daily report",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Shift lead alerts",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Dispatch reviews",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

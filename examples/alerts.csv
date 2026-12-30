@@ -1,0 +1,22 @@
+load,carrier,owner,action,late_h,fee_eur,reason,reviewed
+DE-031,Carrier C,Shift lead,Wait,34,510,Delay + Fee,false
+DE-008,Carrier B,Shift lead,Wait,32,480,Delay,false
+DE-034,Carrier A,Shift lead,Wait,22,660,Delay + Fee,false
+DE-028,Carrier C,Shift lead,Road detour,20,1000,Delay + Fee,false
+DE-004,Carrier B,Shift lead,Wait,20,600,Delay + Fee,false
+DE-007,Carrier B,Shift lead,Wait,16,480,Delay,false
+DE-032,Carrier B,Shift lead,Wait,16,400,Delay,false
+DE-005,Carrier C,Shift lead,Wait,14,420,Delay,false
+DE-024,Carrier A,Shift lead,Road detour,12,600,Delay + Fee,false
+DE-003,Carrier A,Shift lead,Wait,12,300,Delay,false
+DE-012,Carrier A,Shift lead,Wait,10,150,Delay,false
+DE-030,Carrier C,Shift lead,Express truck,8,800,Delay + Fee,false
+DE-027,Carrier A,Dispatch,Express truck,6,450,Below thresholds,false
+DE-023,Carrier C,Dispatch,Wait,4,200,Below thresholds,false
+DE-036,Carrier A,Dispatch,Express truck,2,200,Below thresholds,false
+DE-002,Carrier A,Dispatch,Express truck,2,150,Below thresholds,false
+DE-021,Carrier C,Dispatch,Wait,2,150,Below thresholds,false
+DE-020,Carrier B,Dispatch,Wait,2,100,Below thresholds,false
+DE-035,Carrier C,Dispatch,Wait,2,100,Below thresholds,false
+DE-001,Carrier C,Dispatch,Wait,1,100,Below thresholds,false
+DE-033,Carrier A,Dispatch,Wait,1,50,Below thresholds,false

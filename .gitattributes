@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.csv text eol=lf
+/index.html linguist-generated=true
+/data/*.json linguist-generated=true
+/tests/reference.json linguist-generated=true
+/examples/* linguist-generated=true
