@@ -2,7 +2,7 @@
 
 <nav id="railNav" aria-label="Workspace"><small>Freight desk</small><button id="ocean" title="Route planner" aria-label="Route planner"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6L9 3 15 6 21 3V18L15 21 9 18 3 21ZM9 3V18M15 6V21"/></svg><span>Route planner</span></button><button id="overview" title="Operations" aria-label="Operations"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg><span>Operations</span></button><button id="domestic" title="Road dispatch" aria-label="Road dispatch"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17V6H14V17H9M14 9H18L22 14V17H20M4 17H2M14 17H16M8 18A2 2 0 1 1 4 18A2 2 0 1 1 8 18M20 18A2 2 0 1 1 16 18A2 2 0 1 1 20 18"/></svg><span>Road dispatch</span></button><small>Planning</small><button id="simulate" title="Disruptions" aria-label="Disruptions"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L22 21H2ZM12 10V14M12 17V17.2"/></svg><span>Disruptions</span></button><button id="predict" title="Delay risk" aria-label="Delay risk"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12H6L10 4 14 20 18 12H22"/></svg><span>Delay risk</span></button><button id="allocateTab" title="Allocation" aria-label="Allocation"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6H21M3 12H21M3 18H21M8 4V8M15 10V14M10 16V20"/></svg><span>Allocation</span></button><button id="benchTab" title="Carriers" aria-label="Carriers"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20H21M5 17V10H8V17ZM11 17V4H14V17ZM17 17V7H20V17Z"/></svg><span>Carriers</span></button><small>Tools</small><button id="importTab" title="Import loads" aria-label="Import loads"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3M6 9L12 3L18 9M3 15V21H21V15"/></svg><span>Import loads</span></button><button id="autoTab" title="Automation" aria-label="Automation"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2H9V9H2ZM15 15H22V22H15ZM9 5H18V11M15 19H6V13"/></svg><span>Automation</span></button><button id="copilotTab" title="Copilot" aria-label="Copilot"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2Q12 11 22 12Q12 13 12 22Q12 13 2 12Q12 11 12 2ZM20 2V6M18 4H22"/></svg><span>Copilot</span></button><div class="railFoot"><i></i><span>Offline simulation</span></div></nav><button id="shade" aria-label="Close navigation" hidden></button>
 <main id="ops">
-<div class="heading"><div><h1>Hamburg <span>→</span> Munich</h1><p class="muted">36 road shipments planned individually. Open Allocation to apply a shared budget and vehicle limits.</p></div>
+<div class="heading"><div><h1>Operations overview <span> / </span> Hamburg → Munich</h1><p class="muted">36 road shipments planned individually. Open Allocation to apply a shared budget and vehicle limits.</p></div>
 <div class="controls">
 <select aria-label="Carrier scope" id="carrierScope"><option value="all">All carriers</option><option>Carrier A</option><option>Carrier B</option><option>Carrier C</option></select>
 <select aria-label="Recovery rule" id="strategy"><option value="cost">Lowest cost</option><option value="service">Least lateness</option></select>
@@ -43,7 +43,8 @@
 <section class="chart" id="routeMap">
 <div class="row"><small id="focus">Ocean corridor</small><div><button id="world" aria-pressed="true">Asia–Europe</button> <button id="europe" aria-pressed="false">Europe</button> <button id="pause">Pause</button> <button type="button" id="full" aria-label="Expand map" title="Expand map"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div></div>
 <div id="viewportMap"><svg id="atlas" viewBox="0 0 940 455" aria-label="Interactive route map with simulated movement"></svg>
-<div class="zoom"><button type="button" id="plus" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H19M12 5V19"/></svg></button><button type="button" id="minus" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H19"/></svg></button><button type="button" id="home" aria-label="Reset map" title="Reset map"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12A9 9 0 1 0 21 12A9 9 0 1 0 3 12ZM12 1V7M12 17V23M1 12H7M17 12H23"/></svg></button></div><ul class="chartKey" aria-label="Map key"><li class="sea">Sea</li><li class="rail">Rail</li><li class="road">Road</li><li class="air">Air</li><li class="rec">Recommended, shown while inspecting another route</li></ul></div><div id="legs"></div>
+<div class="zoom"><button type="button" id="plus" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H19M12 5V19"/></svg></button><button type="button" id="minus" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H19"/></svg></button><button type="button" id="home" aria-label="Reset map" title="Reset map"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12A9 9 0 1 0 21 12A9 9 0 1 0 3 12ZM12 1V7M12 17V23M1 12H7M17 12H23"/></svg></button></div></div><ul class="chartKey" aria-label="Map key"><li class="sea">Sea</li><li class="rail">Rail</li><li class="road">Road</li><li class="air">Air</li><li class="rec">Recommended, shown while inspecting another route</li></ul>
+<div id="legs"></div>
 </section>
 <aside>
 <div class="row"><h2>Port conditions</h2><button id="restore">Reset</button></div>
@@ -83,7 +84,7 @@
 </main>
 
 <main id="sim" hidden>
-<div class="flex"><h1>Shanghai <span>→</span> Munich</h1><small>Scenario planning · 12 synthetic bookings</small></div>
+<div class="flex"><h1>Disruption scenarios <span> / </span> Shanghai → Munich</h1><small>Scenario planning · 12 synthetic bookings</small></div>
 <p class="subtle">Compare the original bookings with a revised plan before departure. This simulation runs separately from the road register and the single-shipment planner.</p>
 <div class="lab">
 <aside>
@@ -273,7 +274,7 @@
 <div class="reportBar"><b>Management report</b><button id="printBrief">Print / Save PDF</button><button id="downloadBrief">Download HTML</button><button id="closeBrief">Close</button></div>
 <iframe id="briefFrame" title="Road freight management report"></iframe>
 </dialog>
-<main id="roadView" hidden><div class="row"><h1>Hamburg <span>→</span> Munich</h1><span class="tag" id="alert"></span></div>
+<main id="roadView" hidden><div class="row"><h1>Road dispatch <span> / </span> Hamburg → Munich</h1><span class="tag" id="alert"></span></div>
 <p id="summary"></p>
 <div class="workspace"><section class="queue">
 <div class="tools"><h2>Dispatch queue <span id="count"></span></h2>
@@ -283,7 +284,7 @@
 <div id="list" aria-label="Shipments by potential savings"></div></section>
 <div class="work"><p class="meta" id="meta"></p>
 <div class="grid"><div class="map">
-<svg viewBox="0 0 740 470" role="img" aria-label="Schematic German freight corridors showing the recommended route from Hamburg to Munich">
+<svg viewBox="0 0 740 470" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Schematic German freight corridors showing the recommended route from Hamburg to Munich">
 <defs>
 <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#7993af" opacity=".11"/></pattern>
 <g id="dot"><circle r="4" fill="#162b43" stroke="#8ba6c2" stroke-width="1.7"/></g>
@@ -299,10 +300,10 @@
 <text class="country" x="357" y="266">GERMANY</text>
 <path d="M334 76 314 151 302 226 339 295 377 332 389 403" fill="none" stroke="#92a6bd" stroke-width="2" stroke-dasharray="5 6"/>
 <g fill="none" stroke-linejoin="round"><path id="glow" stroke="#2680ff" opacity=".24" stroke-width="14"/><path id="route" stroke="#56a8ff" stroke-width="4"/><path class="flow" id="motion" stroke="#e0f6ff" stroke-width="3" stroke-dasharray="6 24"/></g>
-<use href="#dot" x="246" y="110"/><text x="178" y="115">Bremen</text>
+<use href="#dot" x="246" y="110"/><text x="234" y="115" text-anchor="end">Bremen</text>
 <use href="#dot" x="314" y="151"/><text x="326" y="157">Hanover</text>
 <use href="#dot" x="472" y="144"/><text x="484" y="149">Berlin</text>
-<use href="#dot" x="185" y="234"/><text x="174" y="240" text-anchor="end">Cologne</text>
+<use href="#dot" x="185" y="234"/><text x="197" y="253">Cologne</text>
 <use href="#dot" x="302" y="226"/><text x="290" y="232" text-anchor="end">Kassel</text>
 <use href="#dot" x="432" y="208"/><text x="445" y="213">Leipzig</text>
 <use href="#dot" x="272" y="289"/><text x="259" y="294" text-anchor="end">Frankfurt</text>

@@ -65,7 +65,7 @@ function filterQueue() {
         ' potential</b></span><span class="sub"><span>' +
         q.action +
         "</span><span>" +
-        (q.wait_late ? q.wait_late + " h late if idle" : "Within buffer") +
+        (q.wait_late ? q.wait_late + " h late if waiting" : "Within buffer") +
         "</span></span></button>",
     )
     .join("");
@@ -3112,7 +3112,7 @@ h1{font-size:29px;letter-spacing:-1px;margin:16px 0 2px}h2{font-size:17px;margin
 p{margin:5px 0 9px}section{margin:14px 0;border-left:4px solid #08786d;padding:10px 15px;background:#eff8f6}
 section p{margin:3px 0}.figures{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.figures div{border-top:1px solid #afbfca;padding:8px 0}strong{display:block;font-size:23px;overflow-wrap:anywhere}
 .bar{margin:7px 0}.bar span{width:74px}.bar b{min-width:100px;text-align:right}.track{flex:1;background:#edf2f5;height:12px;display:flex}
-i{display:inline-block;background:#08786d}.track i+i,.keys i:last-of-type{background:#d86a32}.keys i{width:10px;height:10px}.keys,footer{font-size:12px;color:#455f72}
+i{display:inline-block;background:#3264c5}.track i+i,.keys i:last-of-type{background:#e9a23b}.keys i{width:10px;height:10px}.keys,footer{font-size:12px;color:#455f72}
 .scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:right;border-bottom:1px solid #dae3ea;padding:7px;overflow-wrap:anywhere}th{background:#edf2f5}td:first-child,th:first-child{text-align:left}tr{break-inside:avoid}
 footer{border-top:2px solid #17344a;margin-top:18px;padding-top:8px}
 @media screen and (max-width:600px){body{padding:14px}.figures{grid-template-columns:1fr 1fr}table{min-width:520px}.bar{gap:4px}.bar b{min-width:70px}strong{font-size:18px}}
@@ -3136,15 +3136,15 @@ ${picks.length ? table(["Shipment", "Carrier", "Plan", "Late", "Fee"], picks) : 
 <h2>Carrier performance</h2>
 <p>Projected outcomes for this register, ordered by remaining late fees.</p>
 ${table(
-["Carrier", "Loads", "On time", "Late", "Fees", "Plan cost"],
-carriers.map((c) => [
-  c.name,
-  c.loads,
-  pct(c.loads - c.late, c.loads),
-  c.late,
-  money(c.fees),
-  money(c.cost),
-]),
+  ["Carrier", "Loads", "On time", "Late", "Fees", "Plan cost"],
+  carriers.map((c) => [
+    c.name,
+    c.loads,
+    pct(c.loads - c.late, c.loads),
+    c.late,
+    money(c.fees),
+    money(c.cost),
+  ]),
 )}
 <footer>Planning simulation · Hamburg–Munich example tariffs. Plan cost includes extra freight and remaining penalties. Original freight is excluded. On time means zero hours late. Carrier figures reflect this shipment mix and recovery choices. No bookings or messages were sent.</footer></html>`;
 }
@@ -3308,13 +3308,29 @@ if (typeof window !== "undefined") {
     if (page) el("pageName").textContent = page.title;
     setMenu(false);
   };
+  // Each workspace has its own address, such as #/delay-risk, so it can be linked and
+  // the Back button works. The plain address opens the route planner.
+  const slug = (button) => "#/" + button.title.toLowerCase().replaceAll(" ", "-");
+  const linked = () =>
+    [...el("railNav").querySelectorAll("button")].find((b) => slug(b) === location.hash) ||
+    el("ocean");
+  const syncAddress = () => {
+    const page = el("railNav").querySelector("[aria-pressed=true]");
+    if (page && page !== linked()) window.history.pushState(null, "", slug(page));
+  };
+  window.addEventListener("popstate", () => linked().click(), { signal });
   new MutationObserver(syncNav).observe(el("railNav"), {
     attributes: true,
     subtree: true,
     attributeFilter: ["aria-pressed"],
   });
-  switchPanel(true);
+  linked().click();
   syncNav();
+  new MutationObserver(syncAddress).observe(el("railNav"), {
+    attributes: true,
+    subtree: true,
+    attributeFilter: ["aria-pressed"],
+  });
 }
 if (typeof window !== "undefined") {
   for (const id of ["tourStart", "tourNext", "tourBack", "tourExit"]) {

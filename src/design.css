@@ -80,7 +80,7 @@ small,
 th,
 .legend {
   font:
-    600 11px/1.5 ui-monospace,
+    600 12px/1.5 ui-monospace,
     Menlo,
     monospace;
   text-transform: uppercase;
@@ -149,6 +149,12 @@ button:hover {
   width: 100%;
   height: 100%;
 }
+/* The narrow map crops its sides, so drop the labels that would be cut in half. */
+@media (min-width: 941px) and (max-width: 1400px) {
+  .map .edge {
+    display: none;
+  }
+}
 .legend,
 .mapTop {
   position: absolute;
@@ -156,7 +162,7 @@ button:hover {
   right: 0;
   color: #d4dfef;
   padding: 14px 18px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .mapTop {
   top: 0;
@@ -293,7 +299,7 @@ td {
 }
 th {
   color: #52657f;
-  font-size: 11px;
+  font-size: 12px;
   background: #f9fafc;
 }
 td:first-child,
@@ -344,7 +350,7 @@ details p {
   }
   .legend,
   .mapTop {
-    font-size: 9px;
+    font-size: 12px;
     padding: 6px 9px;
   }
   .legend {
@@ -358,10 +364,10 @@ details p {
     padding: 10px;
   }
   .tag {
-    font-size: 10px;
+    font-size: 12px;
   }
   header small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .meta {
     font-size: 12px;
@@ -477,7 +483,7 @@ header > div {
     max-height: none;
   }
   #list button {
-    min-width: 205px;
+    min-width: 235px;
     border-right: 1px solid #d5dce5;
   }
   .tools {
@@ -508,7 +514,7 @@ header > div {
     margin: 6px 0;
   }
   .tag {
-    max-width: 105px;
+    white-space: nowrap;
   }
   main {
     padding: 12px;
@@ -627,7 +633,7 @@ nav button[aria-pressed="true"] {
 #legs button strong {
   display: block;
   color: var(--ink);
-  font: 600 11px monospace;
+  font: 600 12px monospace;
   letter-spacing: 1px;
   margin-bottom: 4px;
 }
@@ -683,7 +689,7 @@ nav button[aria-pressed="true"] {
     padding: 9px;
   }
   .chart small {
-    font-size: 10px;
+    font-size: 12px;
   }
   .chart button {
     font-size: 12px;
@@ -720,7 +726,7 @@ nav button[aria-pressed="true"] {
     font-size: 13px;
   }
   #network .tag {
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 
@@ -861,7 +867,7 @@ nav button[aria-pressed="true"] {
   font-size: 13px;
 }
 #ops th {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.55px;
 }
 #ops .compact {
@@ -960,7 +966,7 @@ nav button[aria-pressed="true"] {
   }
   #ops .compact td,
   #ops .compact th {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 
@@ -1032,7 +1038,7 @@ nav button[aria-pressed="true"] {
   font-size: 13px;
 }
 #sim th {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.5px;
 }
 #sim .bars {
@@ -1283,7 +1289,7 @@ nav button[aria-pressed="true"] {
   position: sticky;
   top: 0;
   background: #f6f9fc;
-  font-size: 11px;
+  font-size: 12px;
 }
 #risk td button {
   padding: 0;
@@ -1399,7 +1405,7 @@ nav button[aria-pressed="true"] {
   font-size: 14px;
 }
 #capacity th {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.5px;
 }
 #capacity .summary {
@@ -1611,7 +1617,7 @@ nav button[aria-pressed="true"] {
     gap: 7px;
   }
   #automation small {
-    font-size: 10px;
+    font-size: 12px;
   }
   #automation .tools button {
     font-size: 13px;
@@ -1707,7 +1713,7 @@ nav button[aria-pressed="true"] {
   font-size: 13px;
 }
 #copilot th {
-  font-size: 11px;
+  font-size: 12px;
 }
 #copilot .evidence {
   border-left: 3px solid #26867f;
@@ -1916,7 +1922,7 @@ nav#railNav button:hover {
   position: fixed;
   inset: var(--head) auto 0 0;
   width: var(--rail);
-  overflow-y: auto;
+  overflow: hidden auto;
   z-index: 25;
   background: var(--nav);
   padding: 4px 10px 20px;
@@ -1926,7 +1932,7 @@ nav#railNav button:hover {
 #railNav small {
   color: #879fb3;
   padding: 22px 12px 6px;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 1.6px;
 }
 #railNav button {
@@ -2177,7 +2183,7 @@ main td {
   fill: currentColor;
 }
 #legs button strong {
-  font-size: 10px;
+  font-size: 12px;
 }
 #network aside {
   display: flex;
@@ -2275,6 +2281,9 @@ main td {
 #roadView .sheet {
   border-color: var(--line);
 }
+#list .sub span {
+  white-space: nowrap;
+}
 @media (max-width: 1120px) {
   #network .grid {
     grid-template-columns: 1fr;
@@ -2357,7 +2366,7 @@ main td {
     width: 25px;
   }
   header small {
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 0;
   }
   body main,
@@ -2382,7 +2391,7 @@ main td {
   }
   .chart button {
     padding: 5px 8px;
-    font-size: 11px;
+    font-size: 12px;
   }
   #network #legs {
     grid-template-columns: 1fr 1fr;
@@ -2435,7 +2444,7 @@ main td {
     display: none;
   }
   #network .meta {
-    font-size: 11px;
+    font-size: 12px;
   }
   #atlas text {
     font-size: 27px;
@@ -2444,7 +2453,7 @@ main td {
     gap: 8px;
   }
   .chart small {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 [data-skin="night"]
@@ -2580,7 +2589,7 @@ main td {
 }
 #tour small {
   color: var(--green);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1px;
 }
 #tour h2 {
@@ -2947,7 +2956,7 @@ body .reportBar button {
     margin-left: 8px;
   }
   .climateKey {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 #bench {
@@ -3057,7 +3066,7 @@ body .reportBar button {
 #benchCards small {
   color: var(--muted);
   letter-spacing: 0.5px;
-  font-size: 10px;
+  font-size: 12px;
 }
 .benchMeter {
   display: flex;
@@ -3140,7 +3149,7 @@ header .word {
 header small {
   display: flex;
   align-items: center;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 1.1px;
 }
 #network .grid,
@@ -3199,7 +3208,7 @@ header small {
   box-shadow: inset 4px 0 var(--green);
 }
 #network .sheet th {
-  font-size: 10px;
+  font-size: 12px;
 }
 #network #offers td:first-child {
   color: var(--green);
@@ -3228,7 +3237,7 @@ header small {
   }
   header small {
     letter-spacing: 0;
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3309,7 +3318,7 @@ main h2 {
   letter-spacing: -0.2px;
 }
 main th {
-  font: 600 10.5px/1.4 var(--mono);
+  font: 600 12px/1.4 var(--mono);
   letter-spacing: 0.9px;
   text-transform: uppercase;
   color: var(--muted);
@@ -3379,7 +3388,7 @@ body .reportBar button {
 }
 #network .lane small {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 #network h1 {
   font-size: clamp(21px, 2vw, 29px);
@@ -3396,7 +3405,7 @@ body .reportBar button {
   border-left: 1px solid var(--line);
 }
 #network .fields dt {
-  font: 600 10px/1.4 var(--mono);
+  font: 600 12px/1.4 var(--mono);
   letter-spacing: 1px;
   text-transform: uppercase;
   color: var(--muted);
@@ -3437,7 +3446,7 @@ body .reportBar button {
 #decision small {
   display: block;
   color: #9fb8ca;
-  font-size: 10px;
+  font-size: 12px;
 }
 #decision strong {
   display: block;
@@ -3539,23 +3548,18 @@ body .reportBar button {
 #atlas [data-route] {
   cursor: pointer;
 }
+/* The key sits below the map so it never covers a port label. */
 .chartKey {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
   gap: 3px 14px;
-  max-width: 62%;
   margin: 0;
-  padding: 5px 9px;
+  padding: 6px 12px;
   list-style: none;
-  background: #071927d9;
-  border: 1px solid #ffffff1c;
-  border-radius: 3px;
+  background: #0b1d2b;
+  border-top: 1px solid #ffffff1c;
   color: #c9dae7;
-  font-size: 11px;
+  font-size: 12px;
 }
 .chartKey li::before {
   content: "";
@@ -3582,9 +3586,6 @@ body .reportBar button {
 }
 #network:has(#inspecting:not([hidden])) .chartKey .rec {
   display: block;
-}
-.expanded .chartKey {
-  bottom: 14px;
 }
 
 /* Route planner: linked leg timeline */
@@ -3626,17 +3627,15 @@ body .reportBar button {
 }
 #legs button strong,
 #legs .legTotal strong {
-  font: 700 10px/1.4 var(--mono);
+  font: 700 12px/1.4 var(--mono);
   letter-spacing: 1.2px;
   color: var(--ink);
 }
 #legs em {
   font-style: normal;
   font-size: 12px;
+  line-height: 1.3;
   color: #a9c1d3;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 #legs b {
   font-size: 15px;
@@ -3653,7 +3652,7 @@ body .reportBar button {
 
 /* Route planner: recommended versus inspected rows */
 #offers i {
-  font: 700 9.5px var(--mono);
+  font: 700 12px var(--mono);
   letter-spacing: 0.8px;
   text-transform: uppercase;
   margin-left: 8px;
@@ -3711,7 +3710,7 @@ body .reportBar button {
     padding: 8px 9px;
   }
   #legs em {
-    font-size: 11px;
+    font-size: 12px;
   }
   #network .fields div {
     padding: 0 12px;
@@ -3757,15 +3756,6 @@ body .reportBar button {
   #atlas text.deg,
   #atlas text.tag {
     font-size: 17px;
-  }
-  .chartKey {
-    position: static;
-    max-width: none;
-    justify-content: flex-start;
-    border: 0;
-    border-top: 1px solid #ffffff1c;
-    border-radius: 0;
-    background: #0b1d2b;
   }
   #network #legs {
     grid-template-columns: 1fr 1fr;

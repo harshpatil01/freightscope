@@ -85,7 +85,7 @@ small,
 th,
 .legend {
   font:
-    600 11px/1.5 ui-monospace,
+    600 12px/1.5 ui-monospace,
     Menlo,
     monospace;
   text-transform: uppercase;
@@ -154,6 +154,12 @@ button:hover {
   width: 100%;
   height: 100%;
 }
+/* The narrow map crops its sides, so drop the labels that would be cut in half. */
+@media (min-width: 941px) and (max-width: 1400px) {
+  .map .edge {
+    display: none;
+  }
+}
 .legend,
 .mapTop {
   position: absolute;
@@ -161,7 +167,7 @@ button:hover {
   right: 0;
   color: #d4dfef;
   padding: 14px 18px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .mapTop {
   top: 0;
@@ -298,7 +304,7 @@ td {
 }
 th {
   color: #52657f;
-  font-size: 11px;
+  font-size: 12px;
   background: #f9fafc;
 }
 td:first-child,
@@ -349,7 +355,7 @@ details p {
   }
   .legend,
   .mapTop {
-    font-size: 9px;
+    font-size: 12px;
     padding: 6px 9px;
   }
   .legend {
@@ -363,10 +369,10 @@ details p {
     padding: 10px;
   }
   .tag {
-    font-size: 10px;
+    font-size: 12px;
   }
   header small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .meta {
     font-size: 12px;
@@ -482,7 +488,7 @@ header > div {
     max-height: none;
   }
   #list button {
-    min-width: 205px;
+    min-width: 235px;
     border-right: 1px solid #d5dce5;
   }
   .tools {
@@ -513,7 +519,7 @@ header > div {
     margin: 6px 0;
   }
   .tag {
-    max-width: 105px;
+    white-space: nowrap;
   }
   main {
     padding: 12px;
@@ -632,7 +638,7 @@ nav button[aria-pressed="true"] {
 #legs button strong {
   display: block;
   color: var(--ink);
-  font: 600 11px monospace;
+  font: 600 12px monospace;
   letter-spacing: 1px;
   margin-bottom: 4px;
 }
@@ -688,7 +694,7 @@ nav button[aria-pressed="true"] {
     padding: 9px;
   }
   .chart small {
-    font-size: 10px;
+    font-size: 12px;
   }
   .chart button {
     font-size: 12px;
@@ -725,7 +731,7 @@ nav button[aria-pressed="true"] {
     font-size: 13px;
   }
   #network .tag {
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 
@@ -866,7 +872,7 @@ nav button[aria-pressed="true"] {
   font-size: 13px;
 }
 #ops th {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.55px;
 }
 #ops .compact {
@@ -965,7 +971,7 @@ nav button[aria-pressed="true"] {
   }
   #ops .compact td,
   #ops .compact th {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 
@@ -1037,7 +1043,7 @@ nav button[aria-pressed="true"] {
   font-size: 13px;
 }
 #sim th {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.5px;
 }
 #sim .bars {
@@ -1288,7 +1294,7 @@ nav button[aria-pressed="true"] {
   position: sticky;
   top: 0;
   background: #f6f9fc;
-  font-size: 11px;
+  font-size: 12px;
 }
 #risk td button {
   padding: 0;
@@ -1404,7 +1410,7 @@ nav button[aria-pressed="true"] {
   font-size: 14px;
 }
 #capacity th {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.5px;
 }
 #capacity .summary {
@@ -1616,7 +1622,7 @@ nav button[aria-pressed="true"] {
     gap: 7px;
   }
   #automation small {
-    font-size: 10px;
+    font-size: 12px;
   }
   #automation .tools button {
     font-size: 13px;
@@ -1712,7 +1718,7 @@ nav button[aria-pressed="true"] {
   font-size: 13px;
 }
 #copilot th {
-  font-size: 11px;
+  font-size: 12px;
 }
 #copilot .evidence {
   border-left: 3px solid #26867f;
@@ -1921,7 +1927,7 @@ nav#railNav button:hover {
   position: fixed;
   inset: var(--head) auto 0 0;
   width: var(--rail);
-  overflow-y: auto;
+  overflow: hidden auto;
   z-index: 25;
   background: var(--nav);
   padding: 4px 10px 20px;
@@ -1931,7 +1937,7 @@ nav#railNav button:hover {
 #railNav small {
   color: #879fb3;
   padding: 22px 12px 6px;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 1.6px;
 }
 #railNav button {
@@ -2182,7 +2188,7 @@ main td {
   fill: currentColor;
 }
 #legs button strong {
-  font-size: 10px;
+  font-size: 12px;
 }
 #network aside {
   display: flex;
@@ -2280,6 +2286,9 @@ main td {
 #roadView .sheet {
   border-color: var(--line);
 }
+#list .sub span {
+  white-space: nowrap;
+}
 @media (max-width: 1120px) {
   #network .grid {
     grid-template-columns: 1fr;
@@ -2362,7 +2371,7 @@ main td {
     width: 25px;
   }
   header small {
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 0;
   }
   body main,
@@ -2387,7 +2396,7 @@ main td {
   }
   .chart button {
     padding: 5px 8px;
-    font-size: 11px;
+    font-size: 12px;
   }
   #network #legs {
     grid-template-columns: 1fr 1fr;
@@ -2440,7 +2449,7 @@ main td {
     display: none;
   }
   #network .meta {
-    font-size: 11px;
+    font-size: 12px;
   }
   #atlas text {
     font-size: 27px;
@@ -2449,7 +2458,7 @@ main td {
     gap: 8px;
   }
   .chart small {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 [data-skin="night"]
@@ -2585,7 +2594,7 @@ main td {
 }
 #tour small {
   color: var(--green);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1px;
 }
 #tour h2 {
@@ -2952,7 +2961,7 @@ body .reportBar button {
     margin-left: 8px;
   }
   .climateKey {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 #bench {
@@ -3062,7 +3071,7 @@ body .reportBar button {
 #benchCards small {
   color: var(--muted);
   letter-spacing: 0.5px;
-  font-size: 10px;
+  font-size: 12px;
 }
 .benchMeter {
   display: flex;
@@ -3145,7 +3154,7 @@ header .word {
 header small {
   display: flex;
   align-items: center;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 1.1px;
 }
 #network .grid,
@@ -3204,7 +3213,7 @@ header small {
   box-shadow: inset 4px 0 var(--green);
 }
 #network .sheet th {
-  font-size: 10px;
+  font-size: 12px;
 }
 #network #offers td:first-child {
   color: var(--green);
@@ -3233,7 +3242,7 @@ header small {
   }
   header small {
     letter-spacing: 0;
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3314,7 +3323,7 @@ main h2 {
   letter-spacing: -0.2px;
 }
 main th {
-  font: 600 10.5px/1.4 var(--mono);
+  font: 600 12px/1.4 var(--mono);
   letter-spacing: 0.9px;
   text-transform: uppercase;
   color: var(--muted);
@@ -3384,7 +3393,7 @@ body .reportBar button {
 }
 #network .lane small {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 #network h1 {
   font-size: clamp(21px, 2vw, 29px);
@@ -3401,7 +3410,7 @@ body .reportBar button {
   border-left: 1px solid var(--line);
 }
 #network .fields dt {
-  font: 600 10px/1.4 var(--mono);
+  font: 600 12px/1.4 var(--mono);
   letter-spacing: 1px;
   text-transform: uppercase;
   color: var(--muted);
@@ -3442,7 +3451,7 @@ body .reportBar button {
 #decision small {
   display: block;
   color: #9fb8ca;
-  font-size: 10px;
+  font-size: 12px;
 }
 #decision strong {
   display: block;
@@ -3544,23 +3553,18 @@ body .reportBar button {
 #atlas [data-route] {
   cursor: pointer;
 }
+/* The key sits below the map so it never covers a port label. */
 .chartKey {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
   gap: 3px 14px;
-  max-width: 62%;
   margin: 0;
-  padding: 5px 9px;
+  padding: 6px 12px;
   list-style: none;
-  background: #071927d9;
-  border: 1px solid #ffffff1c;
-  border-radius: 3px;
+  background: #0b1d2b;
+  border-top: 1px solid #ffffff1c;
   color: #c9dae7;
-  font-size: 11px;
+  font-size: 12px;
 }
 .chartKey li::before {
   content: "";
@@ -3587,9 +3591,6 @@ body .reportBar button {
 }
 #network:has(#inspecting:not([hidden])) .chartKey .rec {
   display: block;
-}
-.expanded .chartKey {
-  bottom: 14px;
 }
 
 /* Route planner: linked leg timeline */
@@ -3631,17 +3632,15 @@ body .reportBar button {
 }
 #legs button strong,
 #legs .legTotal strong {
-  font: 700 10px/1.4 var(--mono);
+  font: 700 12px/1.4 var(--mono);
   letter-spacing: 1.2px;
   color: var(--ink);
 }
 #legs em {
   font-style: normal;
   font-size: 12px;
+  line-height: 1.3;
   color: #a9c1d3;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 #legs b {
   font-size: 15px;
@@ -3658,7 +3657,7 @@ body .reportBar button {
 
 /* Route planner: recommended versus inspected rows */
 #offers i {
-  font: 700 9.5px var(--mono);
+  font: 700 12px var(--mono);
   letter-spacing: 0.8px;
   text-transform: uppercase;
   margin-left: 8px;
@@ -3716,7 +3715,7 @@ body .reportBar button {
     padding: 8px 9px;
   }
   #legs em {
-    font-size: 11px;
+    font-size: 12px;
   }
   #network .fields div {
     padding: 0 12px;
@@ -3763,15 +3762,6 @@ body .reportBar button {
   #atlas text.tag {
     font-size: 17px;
   }
-  .chartKey {
-    position: static;
-    max-width: none;
-    justify-content: flex-start;
-    border: 0;
-    border-top: 1px solid #ffffff1c;
-    border-radius: 0;
-    background: #0b1d2b;
-  }
   #network #legs {
     grid-template-columns: 1fr 1fr;
   }
@@ -3800,7 +3790,7 @@ body .reportBar button {
 
 <nav id="railNav" aria-label="Workspace"><small>Freight desk</small><button id="ocean" title="Route planner" aria-label="Route planner"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6L9 3 15 6 21 3V18L15 21 9 18 3 21ZM9 3V18M15 6V21"/></svg><span>Route planner</span></button><button id="overview" title="Operations" aria-label="Operations"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg><span>Operations</span></button><button id="domestic" title="Road dispatch" aria-label="Road dispatch"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17V6H14V17H9M14 9H18L22 14V17H20M4 17H2M14 17H16M8 18A2 2 0 1 1 4 18A2 2 0 1 1 8 18M20 18A2 2 0 1 1 16 18A2 2 0 1 1 20 18"/></svg><span>Road dispatch</span></button><small>Planning</small><button id="simulate" title="Disruptions" aria-label="Disruptions"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L22 21H2ZM12 10V14M12 17V17.2"/></svg><span>Disruptions</span></button><button id="predict" title="Delay risk" aria-label="Delay risk"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12H6L10 4 14 20 18 12H22"/></svg><span>Delay risk</span></button><button id="allocateTab" title="Allocation" aria-label="Allocation"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6H21M3 12H21M3 18H21M8 4V8M15 10V14M10 16V20"/></svg><span>Allocation</span></button><button id="benchTab" title="Carriers" aria-label="Carriers"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20H21M5 17V10H8V17ZM11 17V4H14V17ZM17 17V7H20V17Z"/></svg><span>Carriers</span></button><small>Tools</small><button id="importTab" title="Import loads" aria-label="Import loads"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3M6 9L12 3L18 9M3 15V21H21V15"/></svg><span>Import loads</span></button><button id="autoTab" title="Automation" aria-label="Automation"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2H9V9H2ZM15 15H22V22H15ZM9 5H18V11M15 19H6V13"/></svg><span>Automation</span></button><button id="copilotTab" title="Copilot" aria-label="Copilot"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2Q12 11 22 12Q12 13 12 22Q12 13 2 12Q12 11 12 2ZM20 2V6M18 4H22"/></svg><span>Copilot</span></button><div class="railFoot"><i></i><span>Offline simulation</span></div></nav><button id="shade" aria-label="Close navigation" hidden></button>
 <main id="ops">
-<div class="heading"><div><h1>Hamburg <span>→</span> Munich</h1><p class="muted">36 road shipments planned individually. Open Allocation to apply a shared budget and vehicle limits.</p></div>
+<div class="heading"><div><h1>Operations overview <span> / </span> Hamburg → Munich</h1><p class="muted">36 road shipments planned individually. Open Allocation to apply a shared budget and vehicle limits.</p></div>
 <div class="controls">
 <select aria-label="Carrier scope" id="carrierScope"><option value="all">All carriers</option><option>Carrier A</option><option>Carrier B</option><option>Carrier C</option></select>
 <select aria-label="Recovery rule" id="strategy"><option value="cost">Lowest cost</option><option value="service">Least lateness</option></select>
@@ -3841,7 +3831,8 @@ body .reportBar button {
 <section class="chart" id="routeMap">
 <div class="row"><small id="focus">Ocean corridor</small><div><button id="world" aria-pressed="true">Asia–Europe</button> <button id="europe" aria-pressed="false">Europe</button> <button id="pause">Pause</button> <button type="button" id="full" aria-label="Expand map" title="Expand map"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div></div>
 <div id="viewportMap"><svg id="atlas" viewBox="0 0 940 455" aria-label="Interactive route map with simulated movement"></svg>
-<div class="zoom"><button type="button" id="plus" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H19M12 5V19"/></svg></button><button type="button" id="minus" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H19"/></svg></button><button type="button" id="home" aria-label="Reset map" title="Reset map"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12A9 9 0 1 0 21 12A9 9 0 1 0 3 12ZM12 1V7M12 17V23M1 12H7M17 12H23"/></svg></button></div><ul class="chartKey" aria-label="Map key"><li class="sea">Sea</li><li class="rail">Rail</li><li class="road">Road</li><li class="air">Air</li><li class="rec">Recommended, shown while inspecting another route</li></ul></div><div id="legs"></div>
+<div class="zoom"><button type="button" id="plus" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H19M12 5V19"/></svg></button><button type="button" id="minus" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H19"/></svg></button><button type="button" id="home" aria-label="Reset map" title="Reset map"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12A9 9 0 1 0 21 12A9 9 0 1 0 3 12ZM12 1V7M12 17V23M1 12H7M17 12H23"/></svg></button></div></div><ul class="chartKey" aria-label="Map key"><li class="sea">Sea</li><li class="rail">Rail</li><li class="road">Road</li><li class="air">Air</li><li class="rec">Recommended, shown while inspecting another route</li></ul>
+<div id="legs"></div>
 </section>
 <aside>
 <div class="row"><h2>Port conditions</h2><button id="restore">Reset</button></div>
@@ -3881,7 +3872,7 @@ body .reportBar button {
 </main>
 
 <main id="sim" hidden>
-<div class="flex"><h1>Shanghai <span>→</span> Munich</h1><small>Scenario planning · 12 synthetic bookings</small></div>
+<div class="flex"><h1>Disruption scenarios <span> / </span> Shanghai → Munich</h1><small>Scenario planning · 12 synthetic bookings</small></div>
 <p class="subtle">Compare the original bookings with a revised plan before departure. This simulation runs separately from the road register and the single-shipment planner.</p>
 <div class="lab">
 <aside>
@@ -4071,7 +4062,7 @@ body .reportBar button {
 <div class="reportBar"><b>Management report</b><button id="printBrief">Print / Save PDF</button><button id="downloadBrief">Download HTML</button><button id="closeBrief">Close</button></div>
 <iframe id="briefFrame" title="Road freight management report"></iframe>
 </dialog>
-<main id="roadView" hidden><div class="row"><h1>Hamburg <span>→</span> Munich</h1><span class="tag" id="alert"></span></div>
+<main id="roadView" hidden><div class="row"><h1>Road dispatch <span> / </span> Hamburg → Munich</h1><span class="tag" id="alert"></span></div>
 <p id="summary"></p>
 <div class="workspace"><section class="queue">
 <div class="tools"><h2>Dispatch queue <span id="count"></span></h2>
@@ -4081,7 +4072,7 @@ body .reportBar button {
 <div id="list" aria-label="Shipments by potential savings"></div></section>
 <div class="work"><p class="meta" id="meta"></p>
 <div class="grid"><div class="map">
-<svg viewBox="0 0 740 470" role="img" aria-label="Schematic German freight corridors showing the recommended route from Hamburg to Munich">
+<svg viewBox="0 0 740 470" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Schematic German freight corridors showing the recommended route from Hamburg to Munich">
 <defs>
 <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#7993af" opacity=".11"/></pattern>
 <g id="dot"><circle r="4" fill="#162b43" stroke="#8ba6c2" stroke-width="1.7"/></g>
@@ -4097,10 +4088,10 @@ body .reportBar button {
 <text class="country" x="357" y="266">GERMANY</text>
 <path d="M334 76 314 151 302 226 339 295 377 332 389 403" fill="none" stroke="#92a6bd" stroke-width="2" stroke-dasharray="5 6"/>
 <g fill="none" stroke-linejoin="round"><path id="glow" stroke="#2680ff" opacity=".24" stroke-width="14"/><path id="route" stroke="#56a8ff" stroke-width="4"/><path class="flow" id="motion" stroke="#e0f6ff" stroke-width="3" stroke-dasharray="6 24"/></g>
-<use href="#dot" x="246" y="110"/><text x="178" y="115">Bremen</text>
+<use href="#dot" x="246" y="110"/><text x="234" y="115" text-anchor="end">Bremen</text>
 <use href="#dot" x="314" y="151"/><text x="326" y="157">Hanover</text>
 <use href="#dot" x="472" y="144"/><text x="484" y="149">Berlin</text>
-<use href="#dot" x="185" y="234"/><text x="174" y="240" text-anchor="end">Cologne</text>
+<use href="#dot" x="185" y="234"/><text x="197" y="253">Cologne</text>
 <use href="#dot" x="302" y="226"/><text x="290" y="232" text-anchor="end">Kassel</text>
 <use href="#dot" x="432" y="208"/><text x="445" y="213">Leipzig</text>
 <use href="#dot" x="272" y="289"/><text x="259" y="294" text-anchor="end">Frankfurt</text>
@@ -4233,7 +4224,7 @@ function filterQueue() {
         ' potential</b></span><span class="sub"><span>' +
         q.action +
         "</span><span>" +
-        (q.wait_late ? q.wait_late + " h late if idle" : "Within buffer") +
+        (q.wait_late ? q.wait_late + " h late if waiting" : "Within buffer") +
         "</span></span></button>",
     )
     .join("");
@@ -7280,7 +7271,7 @@ h1{font-size:29px;letter-spacing:-1px;margin:16px 0 2px}h2{font-size:17px;margin
 p{margin:5px 0 9px}section{margin:14px 0;border-left:4px solid #08786d;padding:10px 15px;background:#eff8f6}
 section p{margin:3px 0}.figures{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.figures div{border-top:1px solid #afbfca;padding:8px 0}strong{display:block;font-size:23px;overflow-wrap:anywhere}
 .bar{margin:7px 0}.bar span{width:74px}.bar b{min-width:100px;text-align:right}.track{flex:1;background:#edf2f5;height:12px;display:flex}
-i{display:inline-block;background:#08786d}.track i+i,.keys i:last-of-type{background:#d86a32}.keys i{width:10px;height:10px}.keys,footer{font-size:12px;color:#455f72}
+i{display:inline-block;background:#3264c5}.track i+i,.keys i:last-of-type{background:#e9a23b}.keys i{width:10px;height:10px}.keys,footer{font-size:12px;color:#455f72}
 .scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:right;border-bottom:1px solid #dae3ea;padding:7px;overflow-wrap:anywhere}th{background:#edf2f5}td:first-child,th:first-child{text-align:left}tr{break-inside:avoid}
 footer{border-top:2px solid #17344a;margin-top:18px;padding-top:8px}
 @media screen and (max-width:600px){body{padding:14px}.figures{grid-template-columns:1fr 1fr}table{min-width:520px}.bar{gap:4px}.bar b{min-width:70px}strong{font-size:18px}}
@@ -7304,15 +7295,15 @@ ${picks.length ? table(["Shipment", "Carrier", "Plan", "Late", "Fee"], picks) : 
 <h2>Carrier performance</h2>
 <p>Projected outcomes for this register, ordered by remaining late fees.</p>
 ${table(
-["Carrier", "Loads", "On time", "Late", "Fees", "Plan cost"],
-carriers.map((c) => [
-  c.name,
-  c.loads,
-  pct(c.loads - c.late, c.loads),
-  c.late,
-  money(c.fees),
-  money(c.cost),
-]),
+  ["Carrier", "Loads", "On time", "Late", "Fees", "Plan cost"],
+  carriers.map((c) => [
+    c.name,
+    c.loads,
+    pct(c.loads - c.late, c.loads),
+    c.late,
+    money(c.fees),
+    money(c.cost),
+  ]),
 )}
 <footer>Planning simulation · Hamburg–Munich example tariffs. Plan cost includes extra freight and remaining penalties. Original freight is excluded. On time means zero hours late. Carrier figures reflect this shipment mix and recovery choices. No bookings or messages were sent.</footer></html>`;
 }
@@ -7476,13 +7467,29 @@ if (typeof window !== "undefined") {
     if (page) el("pageName").textContent = page.title;
     setMenu(false);
   };
+  // Each workspace has its own address, such as #/delay-risk, so it can be linked and
+  // the Back button works. The plain address opens the route planner.
+  const slug = (button) => "#/" + button.title.toLowerCase().replaceAll(" ", "-");
+  const linked = () =>
+    [...el("railNav").querySelectorAll("button")].find((b) => slug(b) === location.hash) ||
+    el("ocean");
+  const syncAddress = () => {
+    const page = el("railNav").querySelector("[aria-pressed=true]");
+    if (page && page !== linked()) window.history.pushState(null, "", slug(page));
+  };
+  window.addEventListener("popstate", () => linked().click(), { signal });
   new MutationObserver(syncNav).observe(el("railNav"), {
     attributes: true,
     subtree: true,
     attributeFilter: ["aria-pressed"],
   });
-  switchPanel(true);
+  linked().click();
   syncNav();
+  new MutationObserver(syncAddress).observe(el("railNav"), {
+    attributes: true,
+    subtree: true,
+    attributeFilter: ["aria-pressed"],
+  });
 }
 if (typeof window !== "undefined") {
   for (const id of ["tourStart", "tourNext", "tourBack", "tourExit"]) {
