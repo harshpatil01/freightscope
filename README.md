@@ -10,6 +10,8 @@ What should a dispatcher do when several shipments are late and there are only f
 
 For offline use, download the project, extract it and open `index.html` in a browser. On GitHub, download the HTML before opening it. The demo runs locally without a login or API key.
 
+[![FreightScope route planner recommending Antwerp rail at €1,850, four hours early, when Hamburg is delayed by 48 hours](docs/route-planner.jpg)](https://freightscope-logistics.lovable.app/)
+
 ## Try a decision in one minute
 
 1. Choose **Guided demo** for a 240 kg Shanghai–Munich shipment. Add 48 hours of congestion at Hamburg.
