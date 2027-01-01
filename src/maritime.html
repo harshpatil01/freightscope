@@ -1,0 +1,61 @@
+<main id="marine" hidden>
+<div class="mHead"><div><div class="mEyebrow">Ocean freight &nbsp; / &nbsp; Network overview</div><h1>Maritime network</h1></div>
+<div class="mTime"><b id="mClock"></b><span>Simulation clock · 1 hour / second</span></div></div>
+<section id="mScenario" aria-label="Maritime disruption simulator">
+<div id="mControls">
+<label><span class="mEyebrow">Disruption simulator · synthetic</span><select id="mIncident"></select></label>
+<label><span class="mEyebrow">Closure</span><select id="mDuration"></select></label>
+<button id="mRun">Run scenario</button><button id="mClear">Clear</button><button id="mDemo28">Try 30-day Suez closure</button>
+</div>
+<div id="summary31" role="status"></div></section>
+<div id="views31" role="group" aria-label="Maritime views"><button data-pane="chart" aria-controls="panechart" aria-pressed="true">Network</button><button data-pane="risk" aria-controls="panerisk" aria-pressed="false">Incidents</button><button data-pane="plan" aria-controls="paneplan" aria-pressed="false">Recovery</button><button data-pane="brief" aria-controls="panebrief" aria-pressed="false">Executive brief</button><button data-pane="list" aria-controls="panelist" aria-pressed="false">Voyages</button></div>
+<section id="panechart" aria-label="Network"><div class="mLayout">
+<div class="mChart">
+<div class="mTools"><div id="mViews"><button data-view="Fleet">Fleet</button><button data-view="Suez">Suez</button><button data-view="Gulf">Gulf</button><button data-view="Asia">Asia</button><button data-view="Panama">Panama</button></div><button id="mPlay">Pause</button></div>
+<svg id="mMap" viewBox="0 0 1100 540" role="group" aria-label="Illustrative ocean routes. Select a port, chokepoint or vessel."></svg>
+<div class="mKey"><span>Impact rings · <span style="color:#ff8984">High</span> / <span style="color:#ffc060">Medium</span> / <span style="color:#50e0c6">Low</span> / None</span><span id="mLegend28" hidden>┄ Cape alternative · preview</span><span style="color:#67e1d4">━ Selected voyage</span><span style="color:#ffb559">┄ Exposed route</span><span>● Port</span><span>◆ Chokepoint</span></div>
+<div class="mSlider"><button id="mReset">Reset</button><input aria-label="Simulated hours from departure snapshot" type="range" min="0" max="72" step="0.1" value="0" id="mRange"><span id="mHours"></span></div>
+</div>
+<div id="mInfo">
+<label class="mEyebrow" for="mPoint">Exposure review</label><select id="mPoint"></select>
+<div id="mWatch"></div>
+<div id="mVessel"></div>
+</div></div>
+<details><summary>How to read this simulation</summary>
+<p>Choose a diamond or use the exposure selector. A watch counts future crossings of that waypoint. Port exposure covers scheduled arrivals. Amber indicates dependency. A red ring marks a simulated closure during playback. An already cleared passage does not count. Secondary impacts such as fuel prices are outside this model.</p>
+<p>These fictional voyages use approximate waypoints, constant progress by distance and fixed baseline schedules. The 72-hour clock begins on 1 January 2027 at 00:00 UTC. No AIS feed, real-world advisory, routing instruction or live ETA. Coastlines are simplified from Natural Earth. This independent exercise does not change the other planners.</p></details>
+</section>
+<section id="panerisk" aria-label="Incidents" hidden><section id="rWatch" aria-label="Maritime risk intelligence">
+<div class="mHead"><div><div class="mEyebrow">Risk intelligence · fictional scenarios</div><h2>Closure impact by location</h2></div><span id="rWindow"></span></div>
+<div id="rGrid"></div>
+<details><summary>How to read the scores</summary>
+<p>Select a location to run its scenario. Change Closure below to compare the same duration across all sites. Each location is tested independently. A ship can appear in more than one test, so the amounts cannot be added together.</p>
+<p>The score measures impact on this fleet, not the likelihood of an incident. Delayed volume contributes up to 50 points at 500 TEU and holding cost contributes up to 50 at €20,000. Each component scales linearly to its cap. Rounded scores are low from 1, medium from 35 and high from 70. Zero means no delayed voyage. These illustrative thresholds are uncalibrated. The coloured map halos show the starting scores throughout playback.</p></details>
+</section>
+<div id="mImpact" aria-live="polite"></div>
+<div id="rReport" hidden><div class="mHead"><b>Incident timeline · UTC</b><span id="rPhase"></span></div>
+<ol id="rSteps"></ol><div class="mEyebrow">Suggested response at onset</div><div id="rResponse"></div></div>
+</section>
+<section id="paneplan" aria-label="Recovery" hidden><p id="empty31">Run a scenario with delayed cargo to compare recovery options.</p><section id="mRecovery" hidden aria-label="Maritime recovery planner">
+<div class="mHead"><h2>Recovery options</h2><div class="mChoices">
+<label>Voyage <select id="mPick"></select></label>
+<label>Priority <select id="mPriority"><option value="cost">Lowest cost</option><option value="hours">Earliest arrival</option><option value="co2">Lowest CO₂</option></select></label></div></div>
+<p id="mBasis"></p><div id="mAdvice" role="status"></div>
+<div class="mScroll"><table aria-label="Additional impact compared with the original schedule"><thead><tr><th>Plan</th><th>ETA · UTC</th><th>Extra distance</th><th>Holding</th><th>Fuel</th><th>Extra CO₂</th><th>Extra cost</th></tr></thead><tbody id="mOptions"></tbody></table></div>
+<details><summary>How the comparison works</summary>
+<p>Decisions use positions at 1 Jan 00:00 UTC. The map overlays the Cape alternative in violet. Playback and the voyage register continue to show waiting. All impacts are incremental to the original voyage. The simulator above shows holding alone.</p>
+<p>The Cape distance follows approximate waypoints at the vessel’s original average speed. Synthetic assumptions allocate fuel by load share of 4,000 TEU. Sailing uses 36 tonnes per day and waiting uses 4. Each tonne costs €600 and produces 3.1 tonnes of CO₂. Holding adds €0.50 per TEU-hour while stationary. Costs are rounded by component.</p>
+<p>Only Suez has a modelled bypass. No canal tolls, queues, charter charges, contractual penalties, weather, security or vessel restrictions are included. These estimates are for a learning exercise and cannot guide navigation.</p></details>
+</section>
+</section>
+<section id="panebrief" aria-label="Executive brief" hidden><p id="emptyBrief31">Run a scenario to generate the management report.</p><section id="ePanel" hidden aria-label="Executive incident brief">
+<div class="mHead"><div><div class="mEyebrow">Management review · simulated</div><h2>Executive incident brief</h2></div><a id="eSave" download>Download report (HTML)</a></div>
+<div class="mChoices"><label>Priority <select id="eGoal"></select></label><label>Compare with <select id="ePeer"></select></label><label>Duration <select id="eSpan"></select></label></div>
+<details id="ePreview"><summary>Preview printable report</summary><iframe title="Printable incident report" id="eFrame" sandbox=""></iframe></details>
+<div id="eNote" role="status"></div><div id="eBody"></div>
+</section>
+</section>
+<section id="panelist" aria-label="Voyages" hidden><div class="mHead"><div><h2>Voyage register</h2><span id="mCount"></span></div><button id="mOnly" aria-pressed="false">Exposed only</button></div>
+<div class="mScroll"><table aria-label="Simulated vessel movements"><thead><tr><th>Vessel / Load</th><th>Port pair</th><th>Cargo</th><th>Next stop</th><th>ETA · UTC</th><th>Exposure</th></tr></thead><tbody id="mRows"></tbody></table></div>
+</section>
+</main>

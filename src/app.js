@@ -781,6 +781,8 @@ el("restore").onclick = () => {
   el("follow").onclick();
 };
 function switchPanel(ocean) {
+  el("marine").hidden = ocean !== "marine";
+  el("marineTab").setAttribute("aria-pressed", String(ocean === "marine"));
   el("bench").hidden = ocean !== "bench";
   el("benchTab").setAttribute("aria-pressed", String(ocean === "bench"));
   el("imports").hidden = ocean !== "imports";
@@ -3324,6 +3326,7 @@ if (typeof window !== "undefined") {
     subtree: true,
     attributeFilter: ["aria-pressed"],
   });
+  mountMaritime();
   linked().click();
   syncNav();
   new MutationObserver(syncAddress).observe(el("railNav"), {

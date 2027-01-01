@@ -1,6 +1,12 @@
 # Verification record
 
-30 December 2026 · Personal simulation · Synthetic inputs
+2 January 2027 · Personal simulation · Synthetic inputs
+
+## Maritime release
+
+The suite checks seven independent closures across ten durations and three objectives (210 combinations). It verifies cost reconciliation, review thresholds, crossing times, route geometry, date rollover and report consistency. The hosted draft was checked at 1280 and 390 pixels, including dark mode and all five maritime views.
+
+For the 720-hour Suez case, three voyages carry 900 TEU. Waiting adds €252,902 in holding costs and €12,645 in fuel. The lowest-cost plan adds €86,685 instead, increasing allocated emissions by 382.5 tonnes relative to waiting. The lowest-emissions setting keeps the ships waiting. See [model assumptions](MARITIME.md).
 
 ## Reproduce the checks
 

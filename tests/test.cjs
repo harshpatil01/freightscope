@@ -409,3 +409,127 @@ assert.equal(pageIds.length,new Set(pageIds).size);
 assert.doesNotMatch(html,/__(?:LAND|BORDERS|MODEL|QUEUE|PLANS|REPORT_SCRIPT|TENDER|CLIMATE)__/);
 assert.doesNotMatch(html,/<script[^>]+src=|<link[^>]+stylesheet/i);
 console.log('Release figures, unique IDs and embedded assets passed');
+
+// Maritime network. Exercise the same source embedded in the offline app.
+const sea = new Function(fs.readFileSync(__dirname+'/../src/maritime.js','utf8')+
+  ';return {fleet26,marineState,passages,marinePorts,events27,impact27,track27,recovery28,assess29,timeline29,stamp29,brief30,export30,briefBody30}')();
+const exposure=(site,h)=>sea.fleet26.filter(v=>sea.marineState(v,h,site).status==='Exposed');
+assert.equal(new Set(sea.fleet26.map(v=>v.id)).size,9);
+assert.equal(Object.keys(sea.passages).length,6);
+assert.equal(Object.keys(sea.marinePorts).length,11);
+for(const [site,h,count,teu] of [
+  ['Suez Canal',0,3,900],['Suez Canal',72,2,615],
+  ['Strait of Hormuz',0,2,575],['Strait of Hormuz',6,1,360],
+  ['Panama Canal',0,1,148],['Panama Canal',72,0,0],
+  ['Hamburg',0,2,760],['Strait of Malacca',0,1,215]]){
+  const exposed=exposure(site,h);
+  assert.equal(exposed.length,count,site);
+  assert.equal(exposed.reduce((n,v)=>n+v.teu,0),teu);
+}
+for(const v of sea.fleet26){
+  assert.ok(v.km.every((k,j)=>Number.isFinite(k)&&(!j||k>v.km[j-1])));
+  for(const key of Object.keys(sea.passages)){
+    let n=Infinity;
+    for(let i=0;i<=72;i++){
+      const s=sea.marineState(v,i,key);
+      assert.ok(Number.isFinite(s.x+s.y)&&s.fraction<=1);
+      const pending=Number(s.status==='Exposed');
+      assert.ok(pending<=n);
+      n=pending;
+    }
+  }
+  assert.equal(sea.marineState(v,v.arrival,v.dest).status,'Arrived');
+}
+assert.equal(sea.marineState(sea.fleet26[7],0,'Suez Canal').status,'Bypasses');
+assert.equal(sea.marineState(sea.fleet26[0],0,'Strait of Hormuz').status,'Bypasses');
+console.log('Maritime exposure, waypoint progress, port arrivals and bypasses passed');
+for(const [i,[site,title,end]] of sea.events27.entries()){
+  const event={site,end};
+  const hits=sea.fleet26.map(v=>sea.impact27(v,event)).filter(Boolean);
+  assert.deepEqual(hits.map(hit=>hit.v.id),[['FS-104'],['FS-102'],['FS-103'],['FS-106'],['FS-103'],['FS-101','FS-109'],['FS-104']][i]);
+  const {v,due,delay,arrival,cost}=hits[0];
+  assert.equal(delay,end-due);
+  assert.equal(cost,Math.round(v.teu*delay/2));
+  assert.equal(sea.impact27(v,{site,end:due}),null);
+  const at=h=>sea.track27(v,h,site,event);
+  assert.ok(at(due).held);
+  assert.equal(at(due).fraction,at(end-0.01).fraction);
+  assert.equal(at(end).status,site===v.dest?'Arrived':'Cleared');
+  assert.equal(sea.track27(v,arrival,v.dest,event).status,'Arrived');
+  console.log(title,v.name,delay.toFixed(1),cost);
+}
+console.log('Incident forecasts, holds, costs and reopening passed');
+for(const [site,,end] of sea.events27){
+  for(const v of sea.fleet26){
+    const hit=sea.impact27(v,{site,end});
+    if(!hit)continue;
+    const plan=sea.recovery28(hit,site);
+    assert.equal(plan.best.label,'Wait for reopening');
+    assert.equal(plan.options.length,site==='Suez Canal'?2:1);
+    assert.equal(plan.best.arrival,hit.arrival);
+    assert.equal(plan.best.cost,hit.cost+Math.round(hit.delay/24*4*v.teu/4000*600));
+  }
+}
+console.log('Short closures and sea-only restrictions passed');
+const site28='Suez Canal';
+for(const v of sea.fleet26){
+  const hit=sea.impact27(v,{site:site28,end:720});
+  if(!hit)continue;
+  const plan=key=>sea.recovery28(hit,site28,key);
+  const [wait,alt]=plan('cost').options;
+  assert.equal(plan('cost').best.label,alt.label);
+  assert.equal(plan('hours').best.label,alt.label);
+  assert.equal(plan('co2').best.label,wait.label);
+  const start=sea.marineState(v,0,site28);
+  assert.deepEqual(alt.points[0],[start.x,start.y]);
+  assert.deepEqual(alt.points.at(-1),v.points.at(-1));
+  assert.ok(!alt.points.includes(sea.passages[site28]));
+  assert.equal(alt.points.includes(sea.passages['Bab el-Mandeb']),v.id==='FS-102');
+  assert.ok(alt.extraNm>4000&&alt.extraNm<8200);
+  assert.ok(Math.abs(alt.extraNm/plan('cost').speed-alt.hours)<1e-6);
+  if(v.id==='FS-101')assert.deepEqual([wait.cost,alt.cost],[113614,30504]);
+}
+console.log('Cape geometry, backtracking and three priorities passed');
+assert.equal(sea.stamp29(744),'01 Feb 00:00');
+assert.equal(sea.stamp29(743.9999),'01 Feb 00:00');
+const strait29=sea.assess29('Strait of Hormuz',48);
+assert.deepEqual([strait29.teu,strait29.cost,strait29.score,strait29.band],[215,4578,33,'Low']);
+assert.deepEqual(sea.timeline29(sea.assess29('Strait of Malacca',192)).map(t=>t.h),[0,192]);
+assert.equal(sea.assess29('Bab el-Mandeb',192).cost,23540);
+assert.equal(sea.assess29('Panama Canal',192).band,'Medium');
+console.log('Impact scores, closure boundaries and month rollover passed');
+for(const [site] of sea.events27){
+  let lastScore=0;
+  for(const end of [12,24,48,72,120,192,240,480,720,1080]){
+    const r=sea.assess29(site,end), timeline=sea.timeline29(r);
+    assert.ok(r.score>=lastScore && r.score<=100);
+    assert.equal(r.score===0,r.hits.length===0);
+    assert.equal(timeline.length,r.hits.length+2);
+    assert.ok(timeline.every((t,i)=>!i||t.h>=timeline[i-1].h));
+    assert.equal(timeline.at(-1).h,end);
+    assert.ok(r.hits.every(h=>sea.recovery28(h,site).reason));
+    lastScore=r.score;
+  }
+}
+console.log('Seven locations across ten durations and response coverage passed');
+for(const [site] of sea.events27)for(const end of [12,24,48,72,120,192,240,480,720,1080]){
+  for(const key of ['cost','hours','co2']){
+    const b=sea.brief30(site,end,key);
+    assert.equal(b.wait,b.cost+b.rows.reduce((n,x)=>n+x.wait.bunker,0));
+    assert.equal(b.wait-b.plan,b.net);
+    assert.equal(b.rows.filter(x=>x.wait.hours>=48||x.wait.cost>=20000).length,b.critical);
+    assert.ok(b.rows.every(x=>x.best[key]<=x.wait[key]));
+    assert.ok(b.rows.every((x,i)=>!x.critical||!i||b.rows[i-1].critical));
+    if(site!=='Suez Canal')assert.equal(b.net,0);
+    if(!b.rows.length)assert.equal(b.plan+b.wait+b.critical,0);
+  }
+}
+console.log('Executive reconciliation across 210 combinations passed');
+const s30=sea.brief30('Suez Canal',720,'cost'),p30=sea.brief30('Suez Canal',72,'cost');
+assert.deepEqual([s30.wait,s30.plan,s30.net,s30.critical],[265547,86685,178862,3]);
+assert.equal(sea.brief30('Suez Canal',720,'co2').net,0);
+const rpt30=sea.export30(s30,p30);
+assert.ok(rpt30.includes(sea.briefBody30(s30,p30)));
+for(const part of ['€178,862','382.5','SYNTHETIC SCENARIO','31 Jan 00:00','72 h','Jade Meridian'])assert.ok(rpt30.includes(part));
+assert.ok(!/undefined|NaN|<script|https?:/.test(rpt30));
+console.log('Report and on-screen figures passed');

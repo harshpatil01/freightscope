@@ -72,15 +72,19 @@ def main():
         report,
         'const dispatchReportSource = ' + json.dumps(report) + ';',
         (src / 'app.js').read_text(),
+        'function mountMaritime(){',
+        (src / 'maritime.js').read_text(),
+        '}',
     ])
     page = f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FreightScope | Freight operations</title>
-<style>{(src / 'design.css').read_text()}</style>
+<style>{(src / 'design.css').read_text()}{(src / 'maritime.css').read_text()}</style>
 </head><body>
 {(src / 'markup.html').read_text()}
+{(src / 'maritime.html').read_text()}
 <script type="module">
 {script}
 </script></body></html>
