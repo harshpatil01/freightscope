@@ -1,11 +1,11 @@
 <main id="marine" hidden>
-<div class="mHead"><div><div class="mEyebrow">Ocean freight &nbsp; / &nbsp; Network overview</div><h1>Maritime network</h1></div>
-<div class="mTime"><b id="mClock"></b><span>Simulation clock · 1 hour / second</span></div></div>
+<div class="mHead"><div><h1>Maritime network</h1></div>
+<div class="mTime"><b id="mClock"></b><span>Simulation · 1 h/s</span></div></div>
 <section id="mScenario" aria-label="Maritime disruption simulator">
 <div id="mControls">
-<label><span class="mEyebrow">Disruption simulator · synthetic</span><select id="mIncident"></select></label>
+<label><span class="mEyebrow">Simulated disruption</span><select id="mIncident"></select></label>
 <label><span class="mEyebrow">Closure</span><select id="mDuration"></select></label>
-<button id="mRun">Run scenario</button><button id="mClear">Clear</button><button id="mDemo28">Try 30-day Suez closure</button>
+<button id="mRun">Run scenario</button><button id="mClear">Clear</button><button id="mDemo28">Suez · 30-day demo</button>
 </div>
 <div id="summary31" role="status"></div></section>
 <div id="views31" role="group" aria-label="Maritime views"><button data-pane="chart" aria-controls="panechart" aria-pressed="true">Network</button><button data-pane="risk" aria-controls="panerisk" aria-pressed="false">Incidents</button><button data-pane="plan" aria-controls="paneplan" aria-pressed="false">Recovery</button><button data-pane="brief" aria-controls="panebrief" aria-pressed="false">Executive brief</button><button data-pane="list" aria-controls="panelist" aria-pressed="false">Voyages</button></div>
@@ -17,19 +17,19 @@
 <div class="mSlider"><button id="mReset">Reset</button><input aria-label="Simulated hours from departure snapshot" type="range" min="0" max="72" step="0.1" value="0" id="mRange"><span id="mHours"></span></div>
 </div>
 <div id="mInfo">
-<label class="mEyebrow" for="mPoint">Exposure review</label><select id="mPoint"></select>
+<label class="mEyebrow" for="mPoint">Watch location</label><select id="mPoint"></select>
 <div id="mWatch"></div>
 <div id="mVessel"></div>
 </div></div>
 <details><summary>How to read this simulation</summary>
-<p>Choose a diamond or use the exposure selector. A watch counts future crossings of that waypoint. Port exposure covers scheduled arrivals. Amber indicates dependency. A red ring marks a simulated closure during playback. An already cleared passage does not count. Secondary impacts such as fuel prices are outside this model.</p>
+<p>Select a diamond or watch location. TEU measures container capacity. A watch counts future crossings of that waypoint. Port exposure covers scheduled arrivals. Amber indicates dependency. A red ring marks a simulated closure during playback. An already cleared passage does not count. Secondary impacts such as fuel prices are outside this model.</p>
 <p>These fictional voyages use approximate waypoints, constant progress by distance and fixed baseline schedules. The 72-hour clock begins on 1 January 2027 at 00:00 UTC. No AIS feed, real-world advisory, routing instruction or live ETA. Coastlines are simplified from Natural Earth. This independent exercise does not change the other planners.</p></details>
 </section>
 <section id="panerisk" aria-label="Incidents" hidden><section id="rWatch" aria-label="Maritime risk intelligence">
 <div class="mHead"><div><div class="mEyebrow">Risk intelligence · fictional scenarios</div><h2>Closure impact by location</h2></div><span id="rWindow"></span></div>
 <div id="rGrid"></div>
 <details><summary>How to read the scores</summary>
-<p>Select a location to run its scenario. Change Closure below to compare the same duration across all sites. Each location is tested independently. A ship can appear in more than one test, so the amounts cannot be added together.</p>
+<p>Select a location to run its scenario. Change Closure above to compare the same duration across all sites. Each location is tested independently. A ship can appear in more than one test, so the amounts cannot be added together.</p>
 <p>The score measures impact on this fleet, not the likelihood of an incident. Delayed volume contributes up to 50 points at 500 TEU and holding cost contributes up to 50 at €20,000. Each component scales linearly to its cap. Rounded scores are low from 1, medium from 35 and high from 70. Zero means no delayed voyage. These illustrative thresholds are uncalibrated. The coloured map halos show the starting scores throughout playback.</p></details>
 </section>
 <div id="mImpact" aria-live="polite"></div>

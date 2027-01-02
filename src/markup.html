@@ -2,19 +2,19 @@
 
 <nav id="railNav" aria-label="Workspace"><small>Freight desk</small><button id="marineTab" title="Maritime network" aria-label="Maritime network"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 11l9-3 9 3-3 7-6 2-6-2zM6 10V5h12v5M12 5V2m0 7v11M2 21l5-1 5 2 5-2 5 1"/></svg><span>Maritime network</span></button><button id="ocean" title="Route planner" aria-label="Route planner"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6L9 3 15 6 21 3V18L15 21 9 18 3 21ZM9 3V18M15 6V21"/></svg><span>Route planner</span></button><button id="overview" title="Operations" aria-label="Operations"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg><span>Operations</span></button><button id="domestic" title="Road dispatch" aria-label="Road dispatch"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17V6H14V17H9M14 9H18L22 14V17H20M4 17H2M14 17H16M8 18A2 2 0 1 1 4 18A2 2 0 1 1 8 18M20 18A2 2 0 1 1 16 18A2 2 0 1 1 20 18"/></svg><span>Road dispatch</span></button><small>Planning</small><button id="simulate" title="Disruptions" aria-label="Disruptions"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L22 21H2ZM12 10V14M12 17V17.2"/></svg><span>Disruptions</span></button><button id="predict" title="Delay risk" aria-label="Delay risk"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12H6L10 4 14 20 18 12H22"/></svg><span>Delay risk</span></button><button id="allocateTab" title="Allocation" aria-label="Allocation"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6H21M3 12H21M3 18H21M8 4V8M15 10V14M10 16V20"/></svg><span>Allocation</span></button><button id="benchTab" title="Carriers" aria-label="Carriers"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20H21M5 17V10H8V17ZM11 17V4H14V17ZM17 17V7H20V17Z"/></svg><span>Carriers</span></button><small>Tools</small><button id="importTab" title="Import loads" aria-label="Import loads"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3M6 9L12 3L18 9M3 15V21H21V15"/></svg><span>Import loads</span></button><button id="autoTab" title="Automation" aria-label="Automation"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2H9V9H2ZM15 15H22V22H15ZM9 5H18V11M15 19H6V13"/></svg><span>Automation</span></button><button id="copilotTab" title="Copilot" aria-label="Copilot"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2Q12 11 22 12Q12 13 12 22Q12 13 2 12Q12 11 12 2ZM20 2V6M18 4H22"/></svg><span>Copilot</span></button><div class="railFoot"><i></i><span>Offline simulation</span></div></nav><button id="shade" aria-label="Close navigation" hidden></button>
 <main id="ops">
-<div class="heading"><div><h1>Operations overview <span> / </span> Hamburg → Munich</h1><p class="muted">36 road shipments planned individually. Open Allocation to apply a shared budget and vehicle limits.</p></div>
+<div class="heading"><div><h1>Operations overview <span> / </span> Hamburg → Munich</h1><p class="muted">36 independent loads. Use Allocation for shared limits.</p></div>
 <div class="controls">
 <select aria-label="Carrier scope" id="carrierScope"><option value="all">All carriers</option><option>Carrier A</option><option>Carrier B</option><option>Carrier C</option></select>
 <select aria-label="Recovery rule" id="strategy"><option value="cost">Lowest cost</option><option value="service">Least lateness</option></select>
 <button id="defaultOps">Reset</button></div></div>
 <div class="reportBar"><span>All loads in the selected carrier scope</span><button id="opsReport">Management report ↗</button></div><div id="band" aria-live="polite"></div>
 <div class="split">
-<div><h2>Cost of disruption</h2><p class="muted">Extra freight and late fees only. Original freight excluded.</p>
+<div><h2>Cost of disruption</h2><p class="muted">Extra freight and late fees only.</p>
 <div id="expenses"></div><div class="keys"><i class="key" style="background:#3264c5"></i>Extra freight &nbsp; &nbsp; <i class="key" style="background:#e9a23b"></i>Late fees</div></div>
-<div><div class="row"><h2>Carrier comparison</h2><button id="openBench">Tender simulation ↗</button></div><p class="muted">All carriers under the selected rule. Select a carrier to focus the dashboard.</p>
+<div><div class="row"><h2>Carrier comparison</h2><button id="openBench">Tender simulation ↗</button></div><p class="muted">Select a carrier to filter the dashboard.</p>
 <div class="compact"><table aria-label="Carrier projections"><thead><tr><th>Carrier</th><th>Loads</th><th>On time</th><th>Late</th><th>Cost</th></tr></thead><tbody id="comparison"></tbody></table></div></div>
 </div>
-<div class="heading"><div><h2 id="cases">Exception centre</h2><p class="muted">Open a shipment to review the route. Search and status filters apply to this table and its CSV.</p></div>
+<div class="heading"><div><h2 id="cases">Exception centre</h2><p class="muted">Open a load to review it. Filters also apply to the CSV.</p></div>
 <div class="controls"><input id="lookup" type="search" placeholder="Find DE-024" aria-label="Shipment ID">
 <select id="caseType" aria-label="Exception status"><option value="risk">Still late</option><option value="fixed">Recovered on time</option><option value="safe">Within buffer</option><option value="all">All shipments</option></select>
 <button class="primary" id="download">Export CSV</button></div></div>
@@ -24,19 +24,19 @@
 </main>
 
 <main id="network">
-<div class="row manifest"><div class="lane"><small>Shipment manifest</small><h1>Shanghai <span>→</span> Munich</h1></div>
-<dl class="fields"><div><dt>Load ID</dt><dd><b>CN-041</b></dd></div><div><dt>Cargo</dt><dd>Consolidated cargo</dd></div><div><dt>Weight</dt><dd>240 kg</dd></div><div><dt>Due window</dt><dd>34 days <i>816 h</i></dd></div></dl>
-<button id="open31">Explore maritime risk ↗</button><button id="tourStart"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2L14 8L3 14Z" fill="currentColor"/></svg>Guided demo</button></div>
+<div class="row manifest"><div class="lane"><small>Shipment · CN-041</small><h1>Shanghai <span>→</span> Munich</h1></div>
+<dl class="fields"><div><dt>Cargo</dt><dd>Consolidated cargo</dd></div><div><dt>Weight</dt><dd>240 kg</dd></div><div><dt>Due window</dt><dd>34 days</dd></div></dl>
+<button id="open31">Maritime risk ↗</button><button id="tourStart"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2L14 8L3 14Z" fill="currentColor"/></svg>Guided demo</button></div>
 <section id="tour" aria-label="Hamburg congestion demo" hidden>
 <div aria-live="polite"><small id="tourStep"></small><h2 id="tourTitle"></h2><p id="tourDetail"></p></div>
 <div class="tourActions"><button id="tourExit">Exit</button><button id="tourBack">Back</button><button id="tourNext"></button></div>
 </section>
 <section id="decision" aria-label="Routing decision">
-<div class="pick"><small>Recommended routing</small><strong id="pickRoute"></strong></div>
+<div class="pick"><small>Recommended route</small><strong id="pickRoute"></strong></div>
 <div><small>Total cost</small><b id="pickTotal"></b></div>
 <div><small>Arrival vs due</small><b id="pickMargin"></b></div>
 <div class="versus"><small>vs Hamburg rail</small><b id="pickDelta"></b><span id="pickBase"></span></div>
-<p id="pickBasis"></p>
+
 <div id="inspecting" hidden><small>Inspecting · not recommended</small><strong id="inspectRoute"></strong><span id="inspectFacts"></span><button id="inspectBack">Back to recommendation</button></div>
 </section>
 <div class="grid">
@@ -52,11 +52,11 @@
 <input id="congestion" type="range" min="0" max="120" value="48" step="6">
 <label for="priority">Planning priority</label>
 <select id="priority"><option value="cost">Lowest total cost</option><option value="time">Earliest delivery</option><option value="carbon">Lowest CO₂e on time</option></select>
-<p>Late delivery costs €40 per hour. Hamburg delays apply before inland transport.</p>
-<article aria-live="polite"><small>Recommended route</small><h2 id="winner"></h2><p id="why"></p><div class="stats"><div>Total cost<b id="amount"></b></div><div>Transit<b id="duration"></b></div><div>Due date<b id="due"></b></div></div><button id="climateBest"></button></article>
+<p>Hamburg delays apply before inland transport. Late fee €40/h.</p>
+<article class="routeFacts"><div class="row"><small>Transit time</small><b id="duration"></b></div><button id="climateBest"></button><details class="supplement"><summary>Why this route?</summary><h2 id="winner"></h2><p id="why"></p><div class="stats"><div>Total cost<b id="amount"></b></div><div>Arrival vs due<b id="due"></b></div></div><p id="pickBasis"></p></details></article>
 </aside></div>
 <div class="row" style="margin-top:18px"><h2>Route comparison</h2><button id="follow">View recommendation ↗</button></div>
-<p class="credit">Select a route to inspect the European leg. A tick marks the recommendation.</p>
+<p class="credit">Select a route to inspect it. ✓ Recommended</p>
 <div class="sheet"><table aria-label="International route costs"><thead><tr><th>Gateway / inland mode</th><th>Transit</th><th>Arrival vs due</th><th>Freight</th><th>Late fee</th><th>Total</th><th>kg CO₂e</th></tr></thead><tbody id="offers"></tbody></table></div>
 <section id="climate">
 <div class="row"><small>Lowest estimated emissions · On-time routes</small><button id="carbonExport">Export comparison CSV</button></div>
@@ -70,7 +70,7 @@
 <h3>Container loading</h3>
 <label for="seaLoad">Average payload <output id="climateLoad"></output></label>
 <input id="seaLoad" type="range" min="5" max="20" step="1" value="10">
-<p>CN-041 weighs 240 kg. A fuller container spreads ocean emissions across more cargo. Prices and transit times stay fixed.</p>
+<p>Fuller containers reduce emissions per kg. Cost and transit stay fixed.</p>
 <button id="defaultPayload">Reset to 10 t / TEU</button></div></div>
 <details><summary>How the estimates work</summary>
 <p>TEU means one twenty-foot equivalent unit. The ocean estimate uses 0.24 tonnes divided by the payload per TEU, multiplied by sea kilometres and 0.047 kg CO₂e per TEU-km. Other legs use 0.24 tonnes × kilometres × kg CO₂e per tonne-km.</p>
@@ -79,29 +79,29 @@
 <p><a href="https://greencalculus.com/factors/freight-transport-emission-factors/" target="_blank" rel="noopener noreferrer">Factor reference</a> · GLEC v3.2 Asia–North Europe dry container and UBA 2026 German rail average, diesel articulated truck and domestic air (500–1,000 km).</p>
 </details></section>
 
-<p class="credit">Simulated routes and indicative prices · Animation shows direction only · Land outlines from <a href="https://www.naturalearthdata.com/">Natural Earth</a> · No live tracking</p>
+<p class="credit">Simulated routes and prices · Direction only · Map by <a href="https://www.naturalearthdata.com/">Natural Earth</a> · No live tracking</p>
 <details><summary>Planning assumptions and limits</summary><p>All routes start at Shanghai port and sail via Singapore and Suez. Transit includes ocean time, terminal processing, Hamburg congestion where applicable, the main inland leg and a final 2-hour truck delivery. Freight includes handling and delivery. A 34-day window gives 816 hours. Total = freight + €40 × hours past that window.</p><p>Options are compared before booking. Air means onward carriage of eligible loose cargo from Hamburg, with airport transfers included. Schedules, availability and costs are fictional. The map uses approximate waypoints, not navigable tracks. Road dispatch contains a separate set of 36 domestic shipments.</p></details>
 </main>
 
 <main id="sim" hidden>
 <div class="flex"><h1>Disruption scenarios <span> / </span> Shanghai → Munich</h1><small>Scenario planning · 12 synthetic bookings</small></div>
-<p class="subtle">Compare the original bookings with a revised plan before departure. This simulation runs separately from the road register and the single-shipment planner.</p>
+<p class="subtle">Compare 12 bookings before departure. Other plans stay unchanged.</p>
 <div class="lab">
 <aside>
 <div class="flex"><h2>Disruptions</h2><button id="clearShock">Clear all</button></div>
 <div class="preset"><button id="portOnly">Port only</button><button id="railOnly">Rail only</button><button id="combined">Combined</button></div>
 <label for="closure">Hamburg closure <output id="portVal"></output></label>
 <input id="closure" type="range" min="0" max="120" step="6" value="48">
-<p>Starts at hour 756. Ships arriving before reopening wait offshore.</p>
+<p>From hour 756, arrivals wait offshore until reopening.</p>
 <label for="strike">German rail strike <output id="railVal"></output></label>
 <input id="strike" type="range" min="0" max="96" step="6" value="36">
-<p>Starts at hour 780. Blocks rail departures from Hamburg and Antwerp for Munich.</p>
+<p>From hour 780, trains to Munich stop leaving Hamburg and Antwerp.</p>
 <label for="diesel">Road diesel increase <output id="fuelVal"></output></label>
 <input id="diesel" type="range" min="0" max="100" step="5" value="25">
-<p>Applies to the road portion of each quote, including last-mile delivery.</p>
+<p>All road legs, including last mile.</p>
 <label for="rule">Recovery priority</label>
 <select id="rule"><option value="cost">Lowest total cost</option><option value="service">Least lateness, then cost</option></select>
-<p>All times use the same clock, starting at the first sailing. Change any setting to recalculate.</p>
+<p>Hour zero is the first sailing.</p>
 </aside>
 <div class="analysis">
 <h2>Freight and late fees</h2>
@@ -113,7 +113,7 @@
 <p id="detail"></p>
 </div></div>
 <div class="flex bottom"><h2>Booking decisions</h2><button id="exportSim">Export 12 bookings</button></div>
-<p class="subtle">Select a booking to inspect its four alternatives. Avoided cost compares the revised plan with keeping the original route during disruption.</p>
+<p class="subtle">Select a booking for four options. Savings compare against the original route under disruption.</p>
 <div class="sheet"><table aria-label="Scenario bookings"><thead><tr><th>Booking</th><th>Original</th><th>Revised</th><th>Late if unchanged</th><th>Late after</th><th>Revised cost</th><th>Avoided cost</th></tr></thead><tbody id="decisions"></tbody></table></div>
 <details><summary>Assumptions and calculation</summary>
 <p>The 12 loose-cargo bookings depart six hours apart. Each starts on its least-cost route without disruption. Closure affects arrivals only and rail suspension affects departures only. Terminal processing starts after the port reopens. If the strike ends during handling, rail adds no further delay.</p>
@@ -122,18 +122,18 @@
 
 <main id="risk" hidden>
 <div class="flex"><h1>Delay risk <span> / </span> Hamburg → Munich</h1><small>Before recovery · Synthetic road shipments</small></div>
-<p>Estimated chance of missing the delivery deadline under the original plan. Select a shipment to review its inputs or open the recovery planner.</p>
+<p>Chance of late delivery without intervention.</p>
 <div class="tri">
 <div class="primary">
 <div class="flex"><small id="loadTitle"></small><small id="flag"></small></div>
 <div id="prob"></div>
 <div class="measure"><i id="fillRisk"></i><b id="markRisk"></b></div>
 <p id="riskTerms"></p>
-<p>The white marker shows the review threshold. This estimate uses simulated traffic and weather.</p>
+<p>White marker = review threshold.</p>
 <button id="reviewRisk">Compare recovery options →</button>
 </div>
 <div><h2>What changes this estimate?</h2>
-<p>Change one input at a time. Bars show the difference in percentage points.</p>
+<p>Effect of one change, in percentage points.</p>
 <div id="drivers"></div>
 </div>
 <div><div class="flex"><h2>Review threshold</h2><output id="cutText"></output></div>
@@ -144,16 +144,16 @@
 <div class="lower">
 <div><div class="flex"><h2 id="riskCount"></h2><select id="riskScope" aria-label="Risk queue filter"><option value="all">All shipments</option><option value="yes">Flagged only</option><option value="no">Below threshold</option></select></div>
 <div class="sheet"><table aria-label="Road risk ranking"><thead><tr><th>Load</th><th>Late risk</th><th>Delay</th><th>Buffer</th><th>Traffic</th><th>Weather</th><th>Review</th></tr></thead><tbody id="riskRows"></tbody></table></div></div>
-<div class="score"><h2>Model evaluation</h2><p>Logistic regression · 2,880 training records through 28 August 2026. A three-day gap separates training from the September–October test period.</p>
-<p>Mean squared probability error (Brier score). Lower is better.</p><div id="metrics"></div>
-<p>All outcomes come from the same simulator. These scores cannot establish performance on actual freight.</p></div>
+<div class="score"><h2>Model evaluation</h2><p>Simulated results only. Real-world accuracy is unknown.</p>
+<p>Brier score · Lower is better</p><div id="metrics"></div>
+<details class="supplement"><summary>Training and validation</summary><p>Logistic regression used 2,880 records through 28 August 2026. A three-day gap preceded testing in September and October. The Brier score measures mean squared probability error.</p></details></div>
 </div>
 <details><summary>How to interpret this model</summary><p>The model estimates lateness before any corrective action. It uses departure delay, delivery buffer, traffic and weather. Driver checks change a single input while holding the others fixed. Those differences are neither additive nor causal. The dispatch planner uses fixed times and prices separately. It does not use this probability to calculate costs.</p><p>The constant forecast uses the training late rate. The buffer rule predicts 100% risk if departure delay exceeds the buffer and 0% otherwise. Flagged shipments meet or exceed the threshold using unrounded probabilities. Very high and low estimates are displayed as bounds.</p></details>
 </main>
 
 <main id="capacity" hidden>
 <div class="row"><h1>Recovery allocation <span> / </span> Hamburg → Munich</h1><small>36 road shipments · Synthetic data</small></div>
-<p class="caption">Decide which loads get limited transport capacity. Compare the same objective with and without spending and slot limits.</p>
+<p class="caption">Compare recovery plans with and without budget and capacity limits.</p>
 <div class="board"><aside>
 <div class="row"><h2>Dispatch limits</h2><button id="resetCap">Reset</button></div>
 <label for="spend">Extra freight budget <output id="moneyCap"></output></label>
@@ -166,7 +166,7 @@
 <select id="aim"><option value="cost">Lowest total cost</option><option value="delivery">Most on-time deliveries</option></select>
 <label for="protect">Priority shipment</label>
 <select id="protect"></select>
-<p>When selected, minimise this shipment’s late hours first, then apply the objective across all loads.</p>
+<p>Minimise this load’s lateness first.</p>
 </aside>
 <div class="res">
 <h2>Allocation plan</h2>
@@ -176,7 +176,7 @@
 <p class="caption" id="mix"></p>
 </div></div>
 <div class="reportBar"><span>Full allocation · All assignments</span><button id="capReport">Management report ↗</button></div><div class="row toolbar"><h2 id="assignCount"></h2><div class="tools"><select id="subset" aria-label="Filter allocations"><option value="all">All assignments</option><option value="changed">Changed by limits</option><option value="express">Express truck</option><option value="air">Air freight</option><option value="late">Still late</option></select><button id="exportCap">Export plan CSV</button></div></div>
-<p class="caption">Select a shipment ID to prioritise it and recalculate. The CSV always includes all 36 assignments.</p>
+<p class="caption">Select a load to prioritise it. CSV includes all 36.</p>
 <div class="sheet"><table aria-label="Allocation decisions"><thead><tr><th>Load</th><th>Carrier</th><th>Unrestricted</th><th>Allocated</th><th>Freight</th><th>Late fees</th><th>Arrival</th><th>Saving vs wait</th></tr></thead><tbody id="allocationRows"></tbody></table></div>
 <details><summary>How the optimiser works</summary>
 <p>Every load gets one action. A road detour costs €180 and recovers up to 8 hours, express trucking €450 for 18 hours and air €1,200 for 22 hours. Waiting adds no freight cost. Each express or air assignment uses one slot. Road detours have no slot limit. All options are assumed available for every load.</p>
@@ -185,15 +185,15 @@
 
 <main id="automation" hidden>
 <div class="row"><h1>Dispatch alerts <span> / </span> Hamburg → Munich</h1><small>Local simulation · No messages sent</small></div>
-<p class="muted">Alerts use the current Allocation plan. Change its budget or capacity to see which shipments still need attention.</p>
+<p class="muted">Based on the current Allocation plan.</p>
 <div class="board"><aside>
 <div class="row"><h2>Escalation rules</h2><button id="ruleReset">Reset</button></div>
-<p>Route a late shipment to the shift lead when either threshold is reached.</p>
+<p>Either threshold escalates a late load.</p>
 <label for="lateLimit">Remaining delay <output id="hoursLimit"></output></label>
 <input id="lateLimit" type="range" min="1" max="36" value="8" aria-label="Remaining delay threshold">
 <label for="feeLimit">Late fee <output id="euroLimit"></output></label>
 <input id="feeLimit" type="range" min="50" max="2000" step="50" value="500" aria-label="Fee threshold">
-<p>Other late shipments go to dispatch for review. On-time loads stay out of the queue.</p>
+<p>Dispatch reviews other late loads.</p>
 <button id="editAllocation">Change allocation →</button>
 </aside>
 <div class="body">
@@ -205,55 +205,55 @@
 </div></div>
 <div class="row" style="margin-top:18px"><h2 id="queueHeading"></h2>
 <div class="tools"><select id="alertView" aria-label="Alert view"><option value="all">All alerts</option><option value="lead">Shift lead</option><option value="desk">Dispatch</option><option value="open">Unreviewed</option><option value="done">Reviewed</option></select><button id="alertsCSV">Export visible CSV</button></div></div>
-<p class="muted">Marking a shipment reviewed records a local check only. Changed assignments or escalation levels reopen the alert. Refreshing the page clears reviews.</p>
+<p class="muted">Reviews reset on refresh. Assignment or escalation changes reopen alerts.</p>
 <div class="sheet"><table aria-label="Dispatch alerts"><thead><tr><th>Load</th><th>Owner</th><th>Plan</th><th>Late by</th><th>Fee</th><th>Reason</th><th>Review status</th></tr></thead><tbody id="alertsList"></tbody></table></div>
 <details><summary>What happens in n8n?</summary><p>The export embeds this synthetic plan and its thresholds. A manual trigger or the optional daily schedule runs the same checks and creates a report plus internal alert records. It has no webhook, credentials or message delivery. The schedule stays off until you publish the workflow in your own instance. Re-export for changed data. Review marks stay in this browser session.</p></details>
 </main>
 
 <main id="copilot" hidden>
 <div class="row"><h1>Logistics Copilot</h1><small>Offline · Rule-based · Synthetic data</small></div>
-<p>Ask about the current plan or test a scenario. Answers recalculate when you return. Questions stay in this tab.</p>
+<p>Questions stay in this tab. Answers refresh on return.</p>
 <div class="desk">
 <aside><small>Try a question</small><div id="examples"></div></aside>
 <div class="answer">
 <form id="askForm"><input type="text" id="queryText" maxlength="160" placeholder="Ask about a shipment, route or cost…" aria-label="Logistics question" autocomplete="off"><button type="submit">Ask</button></form>
 <div aria-live="polite"><small id="contextName"></small><h2 id="headline"></h2>
 <p id="answerBody"></p><div id="facts" class="sheet"></div>
-<div class="evidence"><small>How this was calculated</small><p id="method"></p></div></div>
+<details class="supplement"><summary>How this was calculated</summary><p id="method"></p></details></div>
 <div class="foot"><button id="sourceLink"></button><button id="saveAnswer">Download answer</button></div>
 </div></div>
 <div class="row" style="margin-top:15px"><small>Recent questions</small><button id="forget">Clear history</button></div><div id="past"></div>
-<p>Supported topics include dispatch priorities, DE shipment IDs, delay risk, carrier fees, allocation, CN bookings and port closures. No live tracking, external AI or automatic dispatch.</p>
+<details class="supplement"><summary>Supported questions</summary><p>Dispatch priorities, shipment IDs, delay risk, carrier fees, allocation, bookings and port closures.</p></details><p>No live tracking, external AI or automatic dispatch.</p>
 </main>
 <main id="imports" hidden>
 <div class="row"><h1>Import road shipments</h1><button id="clearLoads">Clear data</button></div>
-<p>Analyse a separate register on this device. Other screens keep their synthetic shipments.</p>
+<p>Local analysis only. Other workspaces keep their sample data.</p>
 <section class="intake">
 <div><small>01 / Select a file</small>
 <h2>CSV or Excel workbook</h2>
 <p>UTF-8 CSV or .xlsx · First sheet · Up to 1,000 shipments and 2 MB</p>
 <input id="loadFile" type="file" accept=".csv,.xlsx" aria-label="Choose shipment register">
 <div class="row"><button id="sampleLoads">Try 36 sample loads</button><button id="loadTemplate">Download sample CSV</button></div></div>
-<div><small>02 / Check columns</small>
+<div><small>02 / Required columns</small><p><code>id, carrier, delay_h, buffer_h, rate</code></p><details class="supplement"><summary>Column definitions and limits</summary>
 <p><b>id</b> · Unique shipment reference</p>
 <p><b>carrier</b> · Carrier name</p>
 <p><b>delay_h</b> · Delay in hours, 0–720</p>
 <p><b>buffer_h</b> · Time available before a late fee, 0–720 hours</p>
 <p><b>rate</b> · Late fee per hour in euros, 0–100,000</p>
-<p>Use whole hours and up to two decimal places for rates. Enter values only.</p></div>
+<p>Whole hours only. Rates allow two decimals. No formulas.</p></details></div>
 </section>
 <div class="row"><h2 id="loadStatus" role="status">Ready for a register</h2><button id="saveLoads" hidden>Export analysis CSV</button></div>
 <div id="loadErrors" hidden></div>
 <section id="loadPreview" hidden>
 <div class="row"><label>Planning priority<select id="loadGoal"><option value="cost">Lowest cost</option><option value="service">Least lateness</option></select></label><button id="runLoads">Analyse shipments →</button></div>
 <div id="loadStats" hidden></div><div class="reportBar" id="importBar" hidden><span>Full register · Independent plans</span><button id="importReport">Management report ↗</button></div>
-<p>Each load uses the Hamburg–Munich example rates independently. No shared limits apply. Savings compare the plan with waiting.</p>
+<p>Independent loads at Hamburg–Munich rates. Savings compare against waiting.</p>
 <details><summary>Recovery assumptions</summary><p id="loadTerms"></p></details>
 <div class="sheet"><table aria-label="Imported shipment register" id="loadTable"></table></div>
 </section></main>
 <main id="bench" hidden>
 <div class="row"><h1>Carrier benchmarking</h1><button id="benchExport">Export scorecards CSV ↓</button></div>
-<p class="benchNote">Hamburg → Munich · Synthetic road tender · Each carrier faces the same loads. This exercise runs separately from dispatch.</p>
+<p class="benchNote">Hamburg → Munich · Synthetic tender · Same loads for every carrier</p>
 <div class="benchInputs">
 <label>Simulation period<select id="benchDays"><option value="90">All 90 days</option><option value="60">Last 60 days</option><option value="30">Last 30 days</option></select></label>
 <label>Minimum on time <output id="floorText"></output><input type="range" id="benchFloor" min="0" max="100" step="1" value="85"></label>
@@ -261,7 +261,7 @@
 <button id="benchReset">Reset</button></div>
 <section class="benchPick" aria-live="polite"><small>Lowest cost meeting target</small><h2 id="benchName"></h2><p id="benchWhy"></p></section>
 <div class="row"><h2>Cost and service</h2><label>Rank by<select id="benchOrder"><option value="cost">Total cost per load</option><option value="service">On-time delivery</option><option value="quote">Quoted price</option></select></label></div>
-<p class="benchNote">Rank includes all offers. The recommendation only considers carriers meeting the target. The marker shows the target. Blue shows freight and orange shows fees. Select a scorecard for details.</p>
+<p class="benchNote">All offers ranked. Only qualifying carriers can win. Blue = freight · Orange = fees · Marker = target</p>
 <div id="benchCards"></div>
 <section class="benchBreak"><div class="row"><h2 id="benchFocus"></h2><span id="benchCount"></span></div>
 <div id="benchSummary"></div>
@@ -326,7 +326,7 @@
 <div class="stats"><div>Total cost<b id="cost"></b></div><div>Delivery<b id="status"></b></div><div id="delta"></div></div></article></aside>
 </div>
 <div class="sheet"><table aria-label="Recovery comparison"><thead><tr><th>Recovery plan</th><th>Time saved</th><th>Late by</th><th>Extra freight</th><th>Penalty</th><th>Total cost</th></tr></thead><tbody id="rows"></tbody></table></div>
-<p id="note">Queue sorted by potential savings at original settings. Changes here only test the selected shipment.</p></div></div><details><summary>How the recommendation works</summary>
+<p id="note">Ranked by original savings. Edits affect this shipment only.</p></div></div><details><summary>How the recommendation works</summary>
 <p>Each option can recover up to 0, 8, 18 or 22 hours, capped at the actual delay. Hours late = max(0, delay − time saved − shipment buffer). Total cost = extra freight + hours late × hourly penalty. The original freight charge is common to all options and excluded.</p>
 <p>The cost rule breaks ties by fewer late hours. The service rule minimises late hours first. Savings compare the selected plan with waiting. All prices and transit times are illustrative. Capacity, booking cutoffs and cargo eligibility are assumed. The schematic shows illustrative corridors only. Express uses the original corridor. No live tracking or bookings.</p>
 </details>

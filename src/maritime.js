@@ -361,13 +361,13 @@ if(typeof window!=='undefined'){
     el('mOnly').setAttribute('aria-pressed',String(only));
     el('mRows').innerHTML=list.map(({v,status,next,arrival,held})=>'<tr data-hit="'+v.id+'" data-picked="'+(v===selected)+'"><td><button aria-pressed="'+(v===selected)+'">'+v.name+'</button><small>'+v.id+'</small></td><td>'+v.origin+' → '+v.dest+'</td><td>'+v.cargo+'<small>'+v.teu+' TEU</small></td><td>'+ (held?'Holding · '+next:next||'Arrived')+'</td><td>'+stamp(arrival)+'</td><td class="'+(status==='Exposed'?'mAlert':'')+'">'+status+'</td></tr>').join('')||'<tr><td colspan="6">No upcoming crossings or arrivals here. Choose another watch point or show all voyages.</td></tr>';
     const cargo=affected.reduce((a,s)=>a+s.v.teu,0);
-    el('mWatch').innerHTML='<strong>'+affected.length+' exposed · '+cargo.toLocaleString('en-GB')+' TEU</strong><p>'+(focus in passages?'Voyages still due to cross this passage.':'Inbound voyages still due at this port.')+' TEU measures container capacity.</p>';
+    el('mWatch').innerHTML='<strong>'+affected.length+' exposed · '+cargo.toLocaleString('en-GB')+' TEU</strong><p>'+(focus in passages?'Upcoming crossings':'Scheduled arrivals')+'</p>';
   }
   function detail(){
     update29();
     const s=track27(selected,hours,focus,incident), v=s.v;
     const pair=(a,b)=>'<div class="mPair"><span>'+a+'</span><b>'+b+'</b></div>';
-    el('mVessel').innerHTML='<div class="mEyebrow">Selected vessel &nbsp; / &nbsp; '+v.id+'</div><h2>'+v.name+'</h2><p>'+v.origin+' → '+v.dest+'</p>'+
+    el('mVessel').innerHTML='<div class="mEyebrow">Vessel · '+v.id+'</div><h2>'+v.name+'</h2><p>'+v.origin+' → '+v.dest+'</p>'+
       pair('Cargo',v.cargo+' · '+v.teu+' TEU')+pair(s.held?'Holding at':'Next stop',s.next||'Arrived')+
       pair('ETA · UTC',stamp(s.arrival))+ '<div id="mBar"><div style="width:'+100*s.fraction+'%"></div></div>'+
       pair('Voyage',Math.floor(100*s.fraction)+'% complete')+
@@ -517,7 +517,7 @@ if(typeof window!=='undefined'){
     el('empty31').hidden=!!hits28.length;
     el('emptyBrief31').hidden=!!incident;
     if(!incident){
-      el('summary31').textContent='Baseline schedule · Select a closure and run a scenario to see its impact.';
+      el('summary31').textContent='Baseline · Run a closure to compare.';
       return;
     }
     const b=brief30(incident.site,incident.end,goal30.value);
