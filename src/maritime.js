@@ -200,6 +200,99 @@ if(typeof window!=='undefined'){
   const states=()=>fleet26.map(v=>track27(v,hours,focus,incident));
   const exposed=()=>states().filter(s=>s.status==='Exposed');
   const map=el('mMap');
+  // Keep the original SVG and listeners when switching between map sizes.
+  function mapPanel(panel, title, expandButton) {
+    const bar = document.createElement('div');
+    bar.className = 'mapSizeBar';
+    bar.innerHTML = '<strong></strong><button type="button"></button>';
+    bar.firstChild.textContent = title;
+    const fold = bar.lastChild;
+    const full = expandButton || document.createElement('button');
+    full.type = 'button';
+    bar.append(full);
+    panel.prepend(bar);
+    panel.classList.add('mapPanel');
+    const modal = document.createElement('dialog');
+    modal.className = 'mapScreen';
+    modal.setAttribute('aria-label', title);
+    panel.before(modal);
+    function label(button, text, path) {
+      button.title = text + ' map';
+      button.setAttribute('aria-label', button.title);
+      button.innerHTML = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="'+path+'"/></svg>'+text;
+    }
+    function sync() {
+      const folded = panel.classList.contains('mapFolded');
+      fold.setAttribute('aria-expanded', String(!folded));
+      if (folded) label(fold, 'Show', 'M4 12h16M12 4v16');
+      else label(fold, 'Minimize', 'M4 12h16');
+      if (modal.open) label(full, 'Restore', 'M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6');
+      else label(full, 'Expand', 'M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6');
+    }
+    function restore() {
+      if (!modal.open) return;
+      modal.close();
+      modal.after(panel);
+      sync();
+      full.focus({preventScroll:true});
+    }
+    full.onclick = () => {
+      if (modal.open) return restore();
+      panel.classList.remove('mapFolded');
+      modal.append(panel);
+      modal.showModal();
+      sync();
+      full.focus({preventScroll:true});
+    };
+    fold.onclick = () => {
+      restore();
+      panel.classList.toggle('mapFolded');
+      sync();
+      fold.focus({preventScroll:true});
+    };
+    modal.oncancel = event => { event.preventDefault(); restore(); };
+    window.addEventListener('popstate', restore, {signal});
+    signal.addEventListener('abort', restore, {once:true});
+    sync();
+    return bar;
+  }
+  mapPanel(el('routeMap'), 'Route map', el('full'));
+  const road = document.querySelector('.mapTop').parentElement;
+  road.querySelector('svg').setAttribute('preserveAspectRatio', 'xMidYMid meet');
+  mapPanel(road, 'Road map');
+  const seaBar = mapPanel(map.parentElement, 'Sea map');
+  const zoom = document.createElement('div');
+  zoom.className = 'seaZoom';
+  zoom.innerHTML = '<button type="button" aria-label="Zoom out">−</button><button type="button" aria-label="Reset map zoom">100%</button><button type="button" aria-label="Zoom in">+</button>';
+  seaBar.firstChild.after(zoom);
+  const [out, reset, plus] = zoom.children;
+  let scale = 1, cx = 550, cy = 270, drag;
+  function setZoom(level, x = cx, y = cy) {
+    scale = Math.max(1, Math.min(5, level));
+    const w = 1100 / scale, h = 540 / scale;
+    cx = Math.max(w/2, Math.min(1100-w/2, x));
+    cy = Math.max(h/2, Math.min(540-h/2, y));
+    map.setAttribute('viewBox', [cx-w/2,cy-h/2,w,h].join(' '));
+    map.style.touchAction = scale > 1 ? 'none' : 'pan-y';
+    map.style.cursor = scale > 1 ? 'grab' : '';
+    reset.textContent = Math.round(scale*100)+'%';
+    out.disabled = reset.disabled = scale === 1;
+    plus.disabled = scale === 5;
+  }
+  out.onclick = () => setZoom(scale/1.5);
+  plus.onclick = () => setZoom(scale*1.5);
+  reset.onclick = () => setZoom(1);
+  el('mViews').addEventListener('click', reset.onclick);
+  map.onpointerdown = e => {
+    if (scale === 1 || !e.isPrimary || e.button || e.target.closest('[data-hit]')) return;
+    drag = {x:e.clientX, y:e.clientY, cx, cy, unit:map.getScreenCTM().a};
+    map.setPointerCapture(e.pointerId);
+  };
+  map.onpointermove = e => {
+    if (drag && e.isPrimary) setZoom(scale, drag.cx-(e.clientX-drag.x)/drag.unit, drag.cy-(e.clientY-drag.y)/drag.unit);
+  };
+  map.onlostpointercapture = () => {drag = null};
+  setZoom(1);
   function project([x,y]){
     const [west,east,north,south]=regions[view];
     const scale=Math.min(1100/(east-west),540/(north-south));

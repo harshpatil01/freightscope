@@ -124,3 +124,46 @@
 #marine .mTime{display:none}
 #marine .mKey{font-size:11px}
 }
+
+/* Map controls shared by the three workspaces */
+.mapPanel .mapSizeBar {
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:7px 10px;
+  background:#0b1c2b; color:#e7f2fc; border-bottom:1px solid #284154; flex:none;
+}
+.mapSizeBar strong {margin-right:auto; font:600 13px system-ui}
+body main .mapSizeBar button, #marine .mChart .mapSizeBar button, #network #full {
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  padding:0 10px; height:36px; width:auto; margin:0; border-radius:5px;
+  font:600 13px system-ui; color:#e7f2fc; background:#142c40; border:1px solid #39576e;
+}
+.mapSizeBar button:is(:hover,:focus-visible):enabled {outline:2px solid #97e7de}
+.mapSizeBar button:disabled {opacity:.55}
+.seaZoom {display:flex;gap:3px;margin-right:auto}
+#marine .mChart .seaZoom button {min-width:36px; padding:0 6px; font-size:17px}
+#marine .mChart .seaZoom button:nth-child(2) {width:56px;font-size:12px}
+.mapPanel.mapFolded {aspect-ratio:auto;align-self:start;min-height:0!important;height:auto!important}
+.mapPanel.mapFolded > :not(.mapSizeBar) {display:none!important}
+.mapFolded .seaZoom {display:none}
+.mapPanel.map {display:flex;flex-direction:column}
+.mapPanel.map > svg {position:relative;flex:1 1 0;height:0;width:100%;margin:0;min-height:0;top:auto;left:auto;transform:none}
+.mapPanel .mapTop {top:51px;pointer-events:none}
+html:has(dialog.mapScreen[open]),body:has(dialog.mapScreen[open]) {overflow:hidden}
+dialog.mapScreen {
+  margin:0; padding:0; border:none; inset:0; width:100%; max-width:none;
+  height:100dvh; max-height:none; background:#0b1c2b; overscroll-behavior:contain;
+}
+dialog.mapScreen::backdrop {background:#0b1c2b}
+dialog.mapScreen[open] > .mapPanel {width:100%;height:100%;min-height:0;border-radius:0;overflow:auto}
+.mapScreen .mapSizeBar {position:sticky;top:0;z-index:5;padding-top:max(7px,env(safe-area-inset-top))}
+.mapScreen #viewportMap,.mapScreen #atlas,.mapScreen #mMap {max-height:none;min-height:140px}
+.mapScreen #atlas {position:absolute;width:100%;height:100%}
+.mapScreen #mMap {flex:1 0 140px;height:0}
+.mapScreen .map > svg {min-height:200px}
+@media (max-width:560px) {
+  .mapPanel .mapSizeBar {padding-inline:7px;gap:5px}
+  .mapSizeBar .seaZoom {order:3;flex:1 0 100%;justify-content:center}
+  #network .chart > .row > div {flex-wrap:wrap}
+}
+@media (max-height:520px) {
+  .mapScreen .mSlider,.mapScreen .mKey,.mapScreen #legs,.mapScreen .chartKey {display:none}
+}

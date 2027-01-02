@@ -3910,6 +3910,49 @@ body .reportBar button {
 #marine .mTime{display:none}
 #marine .mKey{font-size:11px}
 }
+
+/* Map controls shared by the three workspaces */
+.mapPanel .mapSizeBar {
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:7px 10px;
+  background:#0b1c2b; color:#e7f2fc; border-bottom:1px solid #284154; flex:none;
+}
+.mapSizeBar strong {margin-right:auto; font:600 13px system-ui}
+body main .mapSizeBar button, #marine .mChart .mapSizeBar button, #network #full {
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  padding:0 10px; height:36px; width:auto; margin:0; border-radius:5px;
+  font:600 13px system-ui; color:#e7f2fc; background:#142c40; border:1px solid #39576e;
+}
+.mapSizeBar button:is(:hover,:focus-visible):enabled {outline:2px solid #97e7de}
+.mapSizeBar button:disabled {opacity:.55}
+.seaZoom {display:flex;gap:3px;margin-right:auto}
+#marine .mChart .seaZoom button {min-width:36px; padding:0 6px; font-size:17px}
+#marine .mChart .seaZoom button:nth-child(2) {width:56px;font-size:12px}
+.mapPanel.mapFolded {aspect-ratio:auto;align-self:start;min-height:0!important;height:auto!important}
+.mapPanel.mapFolded > :not(.mapSizeBar) {display:none!important}
+.mapFolded .seaZoom {display:none}
+.mapPanel.map {display:flex;flex-direction:column}
+.mapPanel.map > svg {position:relative;flex:1 1 0;height:0;width:100%;margin:0;min-height:0;top:auto;left:auto;transform:none}
+.mapPanel .mapTop {top:51px;pointer-events:none}
+html:has(dialog.mapScreen[open]),body:has(dialog.mapScreen[open]) {overflow:hidden}
+dialog.mapScreen {
+  margin:0; padding:0; border:none; inset:0; width:100%; max-width:none;
+  height:100dvh; max-height:none; background:#0b1c2b; overscroll-behavior:contain;
+}
+dialog.mapScreen::backdrop {background:#0b1c2b}
+dialog.mapScreen[open] > .mapPanel {width:100%;height:100%;min-height:0;border-radius:0;overflow:auto}
+.mapScreen .mapSizeBar {position:sticky;top:0;z-index:5;padding-top:max(7px,env(safe-area-inset-top))}
+.mapScreen #viewportMap,.mapScreen #atlas,.mapScreen #mMap {max-height:none;min-height:140px}
+.mapScreen #atlas {position:absolute;width:100%;height:100%}
+.mapScreen #mMap {flex:1 0 140px;height:0}
+.mapScreen .map > svg {min-height:200px}
+@media (max-width:560px) {
+  .mapPanel .mapSizeBar {padding-inline:7px;gap:5px}
+  .mapSizeBar .seaZoom {order:3;flex:1 0 100%;justify-content:center}
+  #network .chart > .row > div {flex-wrap:wrap}
+}
+@media (max-height:520px) {
+  .mapScreen .mSlider,.mapScreen .mKey,.mapScreen #legs,.mapScreen .chartKey {display:none}
+}
 </style>
 </head><body>
 <header><button type="button" id="menu" aria-label="Toggle navigation" title="Toggle navigation"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5H21M3 12H16M3 19H21"/></svg></button><div class="word"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path fill="#ff7544" d="M1 9L10 2H32L26 9ZM1 19L10 12H25L19 19ZM1 29L10 22H18L12 29Z"/></svg>FreightScope</div><div class="crumb">Control tower <span>/</span> <b id="pageName">Route planner</b></div><small>Synthetic data</small><button type="button" id="theme" aria-label="Switch theme" title="Switch theme"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12A9 9 0 1 0 3 12A9 9 0 1 0 21 12ZM12 3V21M15 5V19M18 7V17"/></svg></button></header>
@@ -7628,19 +7671,10 @@ if (typeof window !== "undefined") {
   atlas.onlostpointercapture = () => {
     pan = null;
   };
-  const expand = (open) => {
-    doc.classList.toggle("expanded", open);
-    const name = open ? "Exit expanded map" : "Expand map";
-    el("full").title = name;
-    el("full").setAttribute("aria-label", name);
-    el("full").setAttribute("aria-pressed", String(open));
-  };
-  el("full").onclick = () => expand(!doc.classList.contains("expanded"));
   document.addEventListener(
     "keydown",
     (e) => {
       if (e.key === "Escape") {
-        expand(false);
         setMenu(false);
       }
     },
@@ -7711,7 +7745,7 @@ if (typeof window !== "undefined") {
       if (
         e.key === "Escape" &&
         tourIndex >= 0 &&
-        !document.documentElement.matches(".expanded,.drawer")
+        !document.documentElement.matches(".drawer,:has(dialog.mapScreen[open])")
       )
         el("tourExit").click();
       if (e.target.closest("#atlas [data-route]") && ["Enter", " "].includes(e.key))
@@ -7932,6 +7966,99 @@ if(typeof window!=='undefined'){
   const states=()=>fleet26.map(v=>track27(v,hours,focus,incident));
   const exposed=()=>states().filter(s=>s.status==='Exposed');
   const map=el('mMap');
+  // Keep the original SVG and listeners when switching between map sizes.
+  function mapPanel(panel, title, expandButton) {
+    const bar = document.createElement('div');
+    bar.className = 'mapSizeBar';
+    bar.innerHTML = '<strong></strong><button type="button"></button>';
+    bar.firstChild.textContent = title;
+    const fold = bar.lastChild;
+    const full = expandButton || document.createElement('button');
+    full.type = 'button';
+    bar.append(full);
+    panel.prepend(bar);
+    panel.classList.add('mapPanel');
+    const modal = document.createElement('dialog');
+    modal.className = 'mapScreen';
+    modal.setAttribute('aria-label', title);
+    panel.before(modal);
+    function label(button, text, path) {
+      button.title = text + ' map';
+      button.setAttribute('aria-label', button.title);
+      button.innerHTML = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="'+path+'"/></svg>'+text;
+    }
+    function sync() {
+      const folded = panel.classList.contains('mapFolded');
+      fold.setAttribute('aria-expanded', String(!folded));
+      if (folded) label(fold, 'Show', 'M4 12h16M12 4v16');
+      else label(fold, 'Minimize', 'M4 12h16');
+      if (modal.open) label(full, 'Restore', 'M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6');
+      else label(full, 'Expand', 'M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6');
+    }
+    function restore() {
+      if (!modal.open) return;
+      modal.close();
+      modal.after(panel);
+      sync();
+      full.focus({preventScroll:true});
+    }
+    full.onclick = () => {
+      if (modal.open) return restore();
+      panel.classList.remove('mapFolded');
+      modal.append(panel);
+      modal.showModal();
+      sync();
+      full.focus({preventScroll:true});
+    };
+    fold.onclick = () => {
+      restore();
+      panel.classList.toggle('mapFolded');
+      sync();
+      fold.focus({preventScroll:true});
+    };
+    modal.oncancel = event => { event.preventDefault(); restore(); };
+    window.addEventListener('popstate', restore, {signal});
+    signal.addEventListener('abort', restore, {once:true});
+    sync();
+    return bar;
+  }
+  mapPanel(el('routeMap'), 'Route map', el('full'));
+  const road = document.querySelector('.mapTop').parentElement;
+  road.querySelector('svg').setAttribute('preserveAspectRatio', 'xMidYMid meet');
+  mapPanel(road, 'Road map');
+  const seaBar = mapPanel(map.parentElement, 'Sea map');
+  const zoom = document.createElement('div');
+  zoom.className = 'seaZoom';
+  zoom.innerHTML = '<button type="button" aria-label="Zoom out">−</button><button type="button" aria-label="Reset map zoom">100%</button><button type="button" aria-label="Zoom in">+</button>';
+  seaBar.firstChild.after(zoom);
+  const [out, reset, plus] = zoom.children;
+  let scale = 1, cx = 550, cy = 270, drag;
+  function setZoom(level, x = cx, y = cy) {
+    scale = Math.max(1, Math.min(5, level));
+    const w = 1100 / scale, h = 540 / scale;
+    cx = Math.max(w/2, Math.min(1100-w/2, x));
+    cy = Math.max(h/2, Math.min(540-h/2, y));
+    map.setAttribute('viewBox', [cx-w/2,cy-h/2,w,h].join(' '));
+    map.style.touchAction = scale > 1 ? 'none' : 'pan-y';
+    map.style.cursor = scale > 1 ? 'grab' : '';
+    reset.textContent = Math.round(scale*100)+'%';
+    out.disabled = reset.disabled = scale === 1;
+    plus.disabled = scale === 5;
+  }
+  out.onclick = () => setZoom(scale/1.5);
+  plus.onclick = () => setZoom(scale*1.5);
+  reset.onclick = () => setZoom(1);
+  el('mViews').addEventListener('click', reset.onclick);
+  map.onpointerdown = e => {
+    if (scale === 1 || !e.isPrimary || e.button || e.target.closest('[data-hit]')) return;
+    drag = {x:e.clientX, y:e.clientY, cx, cy, unit:map.getScreenCTM().a};
+    map.setPointerCapture(e.pointerId);
+  };
+  map.onpointermove = e => {
+    if (drag && e.isPrimary) setZoom(scale, drag.cx-(e.clientX-drag.x)/drag.unit, drag.cy-(e.clientY-drag.y)/drag.unit);
+  };
+  map.onlostpointercapture = () => {drag = null};
+  setZoom(1);
   function project([x,y]){
     const [west,east,north,south]=regions[view];
     const scale=Math.min(1100/(east-west),540/(north-south));

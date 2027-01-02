@@ -3281,19 +3281,10 @@ if (typeof window !== "undefined") {
   atlas.onlostpointercapture = () => {
     pan = null;
   };
-  const expand = (open) => {
-    doc.classList.toggle("expanded", open);
-    const name = open ? "Exit expanded map" : "Expand map";
-    el("full").title = name;
-    el("full").setAttribute("aria-label", name);
-    el("full").setAttribute("aria-pressed", String(open));
-  };
-  el("full").onclick = () => expand(!doc.classList.contains("expanded"));
   document.addEventListener(
     "keydown",
     (e) => {
       if (e.key === "Escape") {
-        expand(false);
         setMenu(false);
       }
     },
@@ -3364,7 +3355,7 @@ if (typeof window !== "undefined") {
       if (
         e.key === "Escape" &&
         tourIndex >= 0 &&
-        !document.documentElement.matches(".expanded,.drawer")
+        !document.documentElement.matches(".drawer,:has(dialog.mapScreen[open])")
       )
         el("tourExit").click();
       if (e.target.closest("#atlas [data-route]") && ["Enter", " "].includes(e.key))
